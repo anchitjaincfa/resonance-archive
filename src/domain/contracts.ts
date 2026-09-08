@@ -48,6 +48,11 @@ export const prototypeManifestSchema = z.object({
   simulated: z.array(z.string()),
   synthetic: z.array(z.string()),
   deferred: z.array(z.string()),
+  routes: z.array(z.object({
+    path: z.string().startsWith("/"),
+    status: z.enum(["built", "deferred"]),
+    detail: z.string().min(1),
+  })),
   constraints: z.object({
     serverRoutes: z.literal(false),
     externalRuntimeRequests: z.literal(false),

@@ -45,7 +45,7 @@ export function SiteFooter() {
           <nav aria-label="Explore">
             <b>Explore</b>
             <Link href="/discover">Concept catalog</Link>
-            <Link href="/instruments/reed-harmonium-study">Flagship specimen</Link>
+            <Link href="/instruments/reed-harmonium-study">Synthetic flagship specimen</Link>
             <Link href="/verify">Verify provenance</Link>
             <Link href="/library">Local library</Link>
           </nav>

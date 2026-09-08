@@ -23,9 +23,9 @@ export default function Home() {
             <p className="lede">A vision for a catalog built with exceptional musicians: playable sample libraries in native tunings, with provenance and fair participation carried into every title.</p>
             <div className="actions">
               <LinkButton href="/discover">Explore concept catalog <span aria-hidden="true">↗</span></LinkButton>
-              <LinkButton href="/instruments/SYN-KRA-0001" tone="quiet">Open flagship specimen</LinkButton>
+              <LinkButton href="/instruments/reed-harmonium-study" tone="quiet">Open flagship specimen</LinkButton>
             </div>
-            <p className="hero-footnote">Concept experience only. The audio demonstrations are deterministic synthesis, not captured instruments.</p>
+            <p className="hero-footnote">Concept experience only. The synthetic audio demonstrations use deterministic synthesis, not captured instruments.</p>
           </div>
           <div className="hero-art" aria-label="Abstract data illustration of a string instrument sample map">
             <div className="orbit orbit--outer" aria-hidden="true" />
@@ -79,13 +79,13 @@ export default function Home() {
           <div className="proof-panel" aria-label="Illustrative provenance record">
             <div className="proof-top"><span>PROVENANCE RECORD</span><Badge tone="verified">Computed in specimen</Badge></div>
             <div className="waveform" aria-hidden="true">{[22,38,65,48,82,55,92,44,71,34,61,87,52,73,29,47,77,58,36,68,43,84,54,31].map((height,index)=><i key={index} style={{height:`${height}%`}} />)}</div>
-            <dl><div><dt>Asset</dt><dd>SYN-KRA-0001 / A3 / pluck</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
+            <dl><div><dt>Asset</dt><dd>SYN-KRA-0001 / A3 / pluck · synthetic asset</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
           </div>
           <div>
             <p className="eyebrow">Proof, not promises / 03</p>
             <h2>Hear the sound. Inspect the chain.</h2>
             <p>Each eventual title is intended to connect what you hear to its session recipe, permissions, transformations, and integrity record. The flagship prototype makes that model testable with generated audio.</p>
-            <LinkButton href="/instruments/SYN-KRA-0001/provenance" tone="quiet">Inspect provenance model <span aria-hidden="true">↗</span></LinkButton>
+            <LinkButton href="/instruments/reed-harmonium-study/provenance" tone="quiet">Inspect synthetic provenance model <span aria-hidden="true">↗</span></LinkButton>
           </div>
         </Container>
       </section>
