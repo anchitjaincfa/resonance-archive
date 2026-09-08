@@ -4,8 +4,6 @@ import { Badge, Card, Container, LinkButton, PrototypeDisclosure, SectionHeader 
 
 const conceptInstruments = [
   { id: flagshipSpecimen.id, slug: flagshipSpecimen.slug, name: flagshipSpecimen.name, origin: flagshipSpecimen.region, detail: "Free reed · sustained", color: "ochre" },
-  { id: "SYN-VRN-0002", slug: null, name: "Varuna Horn", origin: "Synthetic concept region", detail: "Air column · sustained", color: "blue" },
-  { id: "SYN-TAM-0003", slug: null, name: "Tama Frame", origin: "Synthetic concept region", detail: "Membrane · hand percussion", color: "rose" },
 ] as const;
 
 const captureSteps = [
@@ -56,7 +54,7 @@ export default function Home() {
                 <p>{instrument.origin}</p>
                 <div className="card-rule" />
                 <p className="card-detail">{instrument.detail}</p>
-                <Link className="text-link" href={instrument.slug ? `/instruments/${instrument.slug}` : "/discover"}>{index === 0 ? "Examine specimen" : "View in catalog"} <span aria-hidden="true">→</span></Link>
+                <Link className="text-link" href={`/instruments/${instrument.slug}`}>Examine specimen <span aria-hidden="true">→</span></Link>
                 <PrototypeDisclosure compact>This specimen and its identity are synthetic.</PrototypeDisclosure>
               </Card>
             ))}

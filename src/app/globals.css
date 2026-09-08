@@ -79,7 +79,7 @@ a:hover { text-decoration: underline; text-underline-offset: .32em; }
 .button--paper { background: var(--paper-bright); color: var(--ink); }
 .button--quiet { background: transparent; }
 .button:disabled { cursor: not-allowed; opacity: .55; }
-.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.catalog-grid { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 31rem; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; background: var(--paper); }
 .instrument-art { position: relative; width: calc(100% + 3rem); aspect-ratio: 1.22; margin: -1.5rem -1.5rem 1.5rem; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--ink); }
 .instrument-art span { position: absolute; top: 1rem; left: 1rem; font-size: .62rem; font-weight: 900; }
