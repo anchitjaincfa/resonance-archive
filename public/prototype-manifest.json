@@ -18,7 +18,8 @@
     "user-facing browser SHA-256 recomputation and one-bit mutation demonstration",
     "deterministic synthetic PCM core, browser worker client, and provenance artifact schema",
     "cross-browser browser/worker PCM byte parity and committed golden SHA-256 coverage in Chromium, Firefox, and WebKit",
-    "completed accessibility, workflow portability, output-identity, export, and cross-browser integration audit"
+    "completed accessibility, workflow portability, output-identity, export, and cross-browser integration audit",
+    "production deployment dpl_Hz4GHvce7NM3sRsyrjHaeneDSD5q is READY at https://resonance-archive-rho.vercel.app with public HTTP and security headers verified"
   ],
   "simulated": [
     "synthetic catalog specimen and generated PCM",
@@ -105,7 +106,7 @@
     {
       "path": "/roadmap",
       "status": "built",
-      "detail": "Milestone status for route-backed M2–M4 claims is derived from this canonical manifest; M5 integration audit is built and M6 production proof is deferred."
+      "detail": "Milestone status for route-backed M2–M4 claims is derived from this canonical manifest; M5 integration audit and M6 production deployment proof are built. Real recordings, rights clearance, accounts, and commerce remain deferred."
     },
     {
       "path": "/about",
