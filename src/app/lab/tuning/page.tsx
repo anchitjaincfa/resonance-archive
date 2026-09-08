@@ -1,5 +1,5 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { TuningWorkbench } from "@/components/TuningWorkbench";
+import { PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { Container } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Listening lab" title="Compare tuning systems" description="Explore audible tuning differences using deterministic synthetic signals, never undisclosed recordings." />;
-}
+export default function TuningPage() { return <><PageIntro eyebrow="Tuning lab / analysis" title="Move by cents, not assumptions." description="Explore the numerical relationship between an A440 reference and a shifted pitch before the deterministic audio engine is connected."><TruthNotice>The frequency readout is analytical UI, not hashed or rendered audio. No real instrument or recording is used; playback remains explicitly unavailable here.</TruthNotice></PageIntro><section className="surface-section section--studio"><Container><TuningWorkbench/></Container></section><section className="surface-section"><Container className="two-column"><div><p className="eyebrow">Why it matters</p><h2>Native tuning carries character.</h2></div><div className="prose"><p>A future library should not silently force every instrument into a familiar grid. The prototype makes the reference, cents difference, and comparison state visible.</p><p>Musical and cultural interpretation still requires collaborators with relevant expertise.</p></div></Container></section></>; }
