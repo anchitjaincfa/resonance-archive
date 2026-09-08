@@ -3,20 +3,20 @@
   "status": "vision-prototype",
   "built": [
     "editorial home and synthetic discovery surfaces",
-    "flagship specimen and provenance presentation",
-    "local JSON schema inspector and analytical tuning comparison",
     "four-step in-memory rights gate",
     "validated local concept library and indicative license picker",
     "studio and model views backed by one shared economics calculator",
     "rights, pricing, collaborator, about, roadmap, and manifest content",
-    "deterministic synthetic PCM core and browser worker client",
-    "browser SHA-256 verification helper and provenance artifact schema",
     "integer-cent economics calculator and validated local-state utility",
     "domain validation, static export, security policy, and automated tests",
     "interactive discovery search and filters",
     "rights-checklist JSON export and session-recipe JSON portability",
     "shared persisted economics scenario with query permalinks",
-    "projected performer statement with dedicated print layout"
+    "projected performer statement with dedicated print layout",
+    "flagship specimen with user-gesture Web Audio, generated waveform, and keyboard-complete synthetic note map",
+    "tuning lab with shared-playhead synthetic A/B buffers and 35 ms crossfade",
+    "user-facing browser SHA-256 recomputation and one-bit mutation demonstration",
+    "deterministic synthetic PCM core, browser worker client, and provenance artifact schema"
   ],
   "simulated": [
     "synthetic catalog specimen and generated PCM",
@@ -30,8 +30,6 @@
     "prices, metrics, and commercial statements"
   ],
   "deferred": [
-    "Web Audio playback and A/B transport integration",
-    "UI digest recomputation against generated or imported bytes",
     "recorded audio",
     "commerce, accounts, uploads, and network services",
     "performer contracts and real-world rights clearance"
@@ -55,22 +53,22 @@
     {
       "path": "/instruments/[id]",
       "status": "built",
-      "detail": "Flagship fixture and sample map implemented; the visible audio transport remains disabled."
+      "detail": "Flagship fixture includes labeled user-gesture synthetic playback, PCM-derived waveform, and keyboard-complete note mapping."
     },
     {
       "path": "/instruments/[id]/provenance",
       "status": "built",
-      "detail": "Computed synthetic fixture record presented with narrow claim scope."
+      "detail": "Computed fixture record and live browser SHA-256/mutation demonstration are implemented with narrow claim scope."
     },
     {
       "path": "/verify",
       "status": "built",
-      "detail": "Local JSON schema inspection implemented; the M1 SHA-256 helper is not yet wired into this UI."
+      "detail": "Canonical generated PCM is recomputed and verified locally with browser SHA-256; a one-bit mutation demonstrates failure."
     },
     {
       "path": "/lab/tuning",
       "status": "built",
-      "detail": "Interactive analytical cents comparison implemented; PCM playback is not connected."
+      "detail": "Synthetic native-offset and 12-TET buffers play on one shared playhead with a short A/B crossfade."
     },
     {
       "path": "/submit",
