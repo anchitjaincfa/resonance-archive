@@ -9,7 +9,7 @@ export const rightsChecklistSchema=z.object({version:z.literal(1),family:z.strin
 export type RightsChecklist=z.infer<typeof rightsChecklistSchema>;
 
 const keys={priceCents:"price",paidUnits:"units",refundRateBps:"refund",merchantFeeBps:"fee",fixedCostsCents:"fixed",performerShareBps:"share"} as const;
-export function scenarioFromQuery(query:URLSearchParams):EconomicsAssumptions|null{const candidate=Object.fromEntries(Object.entries(keys).map(([field,key])=>[field,Number(query.get(key))]));const parsed=economicsAssumptionsSchema.safeParse(candidate);return parsed.success?parsed.data:null;}
+export function scenarioFromQuery(query:URLSearchParams):EconomicsAssumptions|null{if(Object.values(keys).some(key=>!query.has(key)))return null;const candidate=Object.fromEntries(Object.entries(keys).map(([field,key])=>[field,Number(query.get(key))]));const parsed=economicsAssumptionsSchema.safeParse(candidate);return parsed.success?parsed.data:null;}
 export function scenarioQuery(input:EconomicsAssumptions):string{const params=new URLSearchParams();for(const [field,key] of Object.entries(keys) as [keyof EconomicsAssumptions,string][])params.set(key,String(input[field]));return `?${params.toString()}`;}
 export function projectScenario(input:EconomicsAssumptions){const assumptions=economicsAssumptionsSchema.parse(input);const result=calculateEconomics(assumptions);return{assumptions,result,statement:{status:"projected" as const,paidUnits:assumptions.paidUnits,netReceiptsCents:result.netReceiptsCents,performerShareBps:assumptions.performerShareBps,performerRoyaltyCents:result.performerRoyaltyCents}};}
 export const defaultScenario:EconomicsAssumptions={...referenceScenario};
