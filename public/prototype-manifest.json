@@ -16,7 +16,8 @@
     "flagship specimen with user-gesture Web Audio, generated waveform, and keyboard-complete synthetic note map",
     "tuning lab with shared-playhead synthetic A/B buffers and 35 ms crossfade",
     "user-facing browser SHA-256 recomputation and one-bit mutation demonstration",
-    "deterministic synthetic PCM core, browser worker client, and provenance artifact schema"
+    "deterministic synthetic PCM core, browser worker client, and provenance artifact schema",
+    "cross-browser browser/worker PCM byte parity and committed golden SHA-256 coverage in Chromium, Firefox, and WebKit"
   ],
   "simulated": [
     "synthetic catalog specimen and generated PCM",
@@ -63,7 +64,7 @@
     {
       "path": "/verify",
       "status": "built",
-      "detail": "Canonical generated PCM is recomputed and verified locally with browser SHA-256; a one-bit mutation demonstrates failure."
+      "detail": "Canonical generated PCM is recomputed and verified locally with browser SHA-256; a one-bit mutation demonstrates failure, with a collapsed cross-browser worker determinism QA probe."
     },
     {
       "path": "/lab/tuning",

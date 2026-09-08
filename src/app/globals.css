@@ -168,5 +168,5 @@ dd { margin: 0; overflow-wrap: anywhere; }
 @media print {
   .prototype-banner, .site-header, .site-footer, .actions, .signal-strip { display: none; }
   body { background: white; color: black; }
-  .section, .hero { break-inside: avoid; }
+  .section, .hero, [data-print-record] { break-inside: avoid; }
 }
