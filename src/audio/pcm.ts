@@ -13,7 +13,7 @@ function nextXorshift32(value: number): number {
 }
 
 function envelopeGainQ15(frame: number, recipe: SynthesisRecipe): number {
-  let gain = Q15_MAX;
+  let gain: number = Q15_MAX;
   if (recipe.attackFrames > 0 && frame < recipe.attackFrames) {
     gain = Math.floor((frame * Q15_MAX) / recipe.attackFrames);
   }
