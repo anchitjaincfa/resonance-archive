@@ -1,0 +1,37 @@
+name: M0 foundation validation
+on:
+  push:
+    branches: [feat/m0-foundation-recovery]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foundation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate committed lockfile when absent
+        if: github.event_name == 'push' && github.ref_name == 'feat/m0-foundation-recovery'
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          if [[ -n "$(git status --porcelain -- package-lock.json)" ]]; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git add package-lock.json
+            git commit -m "build: lock M0 npm dependencies"
+            git push
+          fi
+      - run: npm ci --no-audit --no-fund
+      - run: npm run guard
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm run build
