@@ -1,7 +1,7 @@
 import type { InstrumentSpecimen, PrototypeManifest } from "./contracts";
 
 export const flagshipSpecimen = {
-  id: "SYN-HRM-0001",
+  id: "SYN-HRM-0001", // Synthetic prototype fixture.
   slug: "reed-harmonium-study",
   name: "Reed Harmonium Study",
   family: "Free reed",
