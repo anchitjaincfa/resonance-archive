@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createLocalStateStore } from "@/state";
+import { createLocalStateStore } from "../state";
 import { syntheticIdSchema } from "./contracts";
 
 export const licenseKindSchema = z.enum(["personal", "professional", "institutional"]);
