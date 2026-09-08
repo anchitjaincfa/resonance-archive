@@ -2,34 +2,39 @@
   "version": 1,
   "status": "vision-prototype",
   "built": [
-    "editorial home shell",
-    "canonical manifest",
-    "domain validation",
-    "static export configuration",
-    "security headers",
-    "automated test foundation"
+    "editorial home and synthetic discovery surfaces",
+    "four-step in-memory rights gate",
+    "validated local concept library and indicative license picker",
+    "studio and model views backed by one shared economics calculator",
+    "rights, pricing, collaborator, about, roadmap, and manifest content",
+    "integer-cent economics calculator and validated local-state utility",
+    "domain validation, static export, security policy, and automated tests",
+    "interactive discovery search and filters",
+    "rights-checklist JSON export and session-recipe JSON portability",
+    "shared persisted economics scenario with query permalinks",
+    "projected performer statement with dedicated print layout",
+    "flagship specimen with user-gesture Web Audio, generated waveform, and keyboard-complete synthetic note map",
+    "tuning lab with shared-playhead synthetic A/B buffers and 35 ms crossfade",
+    "user-facing browser SHA-256 recomputation and one-bit mutation demonstration",
+    "deterministic synthetic PCM core, browser worker client, and provenance artifact schema",
+    "cross-browser browser/worker PCM byte parity and committed golden SHA-256 coverage in Chromium, Firefox, and WebKit",
+    "completed accessibility, workflow portability, output-identity, export, and cross-browser integration audit"
   ],
   "simulated": [
-    "catalog specimen",
-    "provenance digest"
+    "synthetic catalog specimen and generated PCM",
+    "proposal readiness summary",
+    "license choice and local library state",
+    "release assumptions and economics projections"
   ],
   "synthetic": [
-    "identifiers",
-    "entities",
-    "instrument metadata",
-    "metrics",
-    "audio claims"
+    "identifiers and entities",
+    "instrument metadata and generated audio",
+    "prices, metrics, and commercial statements"
   ],
   "deferred": [
-    "deep route experiences",
     "recorded audio",
-    "commerce",
-    "accounts",
-    "uploads",
-    "network services",
-    "performer contracts",
-    "rights workflow",
-    "economics outputs"
+    "commerce, accounts, uploads, and network services",
+    "performer contracts and real-world rights clearance"
   ],
   "constraints": {
     "serverRoutes": false,
@@ -40,82 +45,82 @@
     {
       "path": "/",
       "status": "built",
-      "detail": "Editorial M0 shell implemented."
+      "detail": "Editorial product home implemented with synthetic disclosures."
     },
     {
       "path": "/discover",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Interactive search, family, and detail-availability filters over the synthetic catalog."
     },
     {
       "path": "/instruments/[id]",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Flagship fixture includes labeled user-gesture synthetic playback, PCM-derived waveform, and keyboard-complete note mapping."
     },
     {
       "path": "/instruments/[id]/provenance",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Computed fixture record and live browser SHA-256/mutation demonstration are implemented with narrow claim scope."
     },
     {
       "path": "/verify",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Canonical generated PCM is recomputed and verified locally with browser SHA-256; a one-bit mutation demonstrates failure, with a collapsed cross-browser worker determinism QA probe."
     },
     {
       "path": "/lab/tuning",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Synthetic native-offset and 12-TET buffers play on one shared playhead with a short A/B crossfade."
     },
     {
       "path": "/submit",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Four-step in-memory rights gate with validated checklist JSON export; nothing is transmitted."
     },
     {
       "path": "/library",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Versioned, size-capped, resettable device-only concept library implemented with the shared M1 state utility."
     },
     {
       "path": "/studio",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Shared persisted/query-addressable economics scenario plus validated M1 recipe import and JSON export."
     },
     {
       "path": "/model",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Canonical interactive scenario, permalink, projected performer statement, and print layout."
     },
     {
       "path": "/rights",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Rights and commercial-principles methodology content implemented."
     },
     {
       "path": "/pricing",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Indicative license comparison and local choice implemented; commerce is absent."
     },
     {
       "path": "/roadmap",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Milestone status for route-backed M2–M4 claims is derived from this canonical manifest; M5 integration audit is built and M6 production proof is deferred."
     },
     {
       "path": "/about",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Project thesis and prototype boundaries implemented."
     },
     {
       "path": "/collaborators",
-      "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "status": "built",
+      "detail": "Future role model implemented without claiming real collaborators."
     },
     {
       "path": "/manifest",
       "status": "built",
-      "detail": "Human-readable view of the canonical honesty manifest implemented."
+      "detail": "Human-readable honesty manifest view implemented."
     },
     {
       "path": "/prototype-manifest.json",

@@ -14,6 +14,8 @@ export const syntheticDisclosureSchema = z.object({
 export const provenanceArtifactSchema = z.object({
   id: syntheticIdSchema,
   specimenId: syntheticIdSchema,
+  recipeId: syntheticIdSchema,
+  byteLength: z.number().int().positive(),
   algorithm: z.literal("SHA-256"),
   digest: z.string().regex(/^[a-f0-9]{64}$/),
   source: z.literal("deterministic-synthetic-pcm"),

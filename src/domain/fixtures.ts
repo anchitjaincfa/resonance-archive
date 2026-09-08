@@ -23,8 +23,10 @@ export const flagshipSpecimen = instrumentSpecimenSchema.parse({
   provenance: {
     id: "SYN-PRV-0001",
     specimenId: "SYN-HRM-0001",
+    recipeId: "SYN-RCP-0001",
+    byteLength: 44_100,
     algorithm: "SHA-256",
-    digest: "8eea5c1994ef1e47016549d365bb1978fba2a54fffb1f0f4c87cfdce78dbba30",
+    digest: "01cb5b38d02a3cb6e9f09d65e7e0ace1236bbeede17de885694be769078f6b2b",
     source: "deterministic-synthetic-pcm",
   },
 });

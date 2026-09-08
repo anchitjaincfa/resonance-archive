@@ -1,5 +1,7 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { deliveryMilestones } from "@/content/delivery";
+import { Container } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Delivery truth" title="What is built\u2014and what is not" description="Track prototype capabilities, stage gates, and explicit deferrals." />;
+export default function RoadmapPage() {
+  return <><PageIntro eyebrow="Roadmap / delivery truth" title="Built is a precise word." description="A milestone view derived from the canonical route manifest, separating implemented prototype experiences from integration review and real-world production gates."><TruthNotice>Status describes this prototype repository only. It does not represent a launched product, customer traction, recordings, contracts, or business performance.</TruthNotice></PageIntro><section className="surface-section"><Container><ol className="roadmap-list">{deliveryMilestones.map(({ id, title, status, detail }) => <li key={id}><span>{id}</span><div><h2>{title}</h2><p>{detail}</p></div><b className={`roadmap-status roadmap-status--${status.toLowerCase().replace(" ", "-")}`}>{status}</b></li>)}</ol></Container></section><section className="surface-section section--paper"><Container><div className="surface-heading"><p className="eyebrow">Real-world gates</p><h2>Software is not the only dependency.</h2></div><div className="rule-grid"><p>Signed rights + cultural consent</p><p>Real capture + blind evaluation</p><p>Measured free-title demand</p><p>Commerce + first paid statement</p></div></Container></section></>;
 }

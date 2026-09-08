@@ -1,12 +1,9 @@
 import { notFound } from "next/navigation";
 import { flagshipSpecimen } from "@/domain";
+import { DefinitionGrid, PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { Badge, Container, LinkButton } from "@/ui";
+import { ProvenanceInspector } from "@/components/ProvenanceInspector";
 
-export const dynamicParams = false;
-export function generateStaticParams() { return [{ id: flagshipSpecimen.slug }]; }
-
-export default async function ProvenancePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  if (id !== flagshipSpecimen.slug) notFound();
-  const artifact = flagshipSpecimen.provenance;
-  return <section className="mx-auto max-w-5xl px-6 py-20"><p className="text-xs font-semibold uppercase tracking-widest text-emerald-800">Synthetic provenance artifact</p><h1 className="mt-5 font-serif text-6xl">Verification record</h1><dl className="mt-10 grid gap-6 border-y border-stone-500 py-8"><div><dt className="text-sm text-stone-600">Artifact</dt><dd>{artifact.id}</dd></div><div><dt className="text-sm text-stone-600">Source</dt><dd>{artifact.source}</dd></div><div><dt className="text-sm text-stone-600">Digest ({artifact.algorithm})</dt><dd className="break-all font-mono text-sm">{artifact.digest}</dd></div></dl><p className="mt-8 text-sm text-stone-700">This M0 value is a schema-valid fixture, not proof of a real recording. Later milestones will replace it with a computed digest over deterministic PCM.</p></section>;
-}
+export const dynamicParams=false;
+export function generateStaticParams(){return[{id:flagshipSpecimen.slug}];}
+export default async function ProvenancePage({params}:{params:Promise<{id:string}>}){const{id}=await params;if(id!==flagshipSpecimen.slug)notFound();const artifact=flagshipSpecimen.provenance;return <><PageIntro eyebrow={`${artifact.id} / synthetic artifact record`} title="Inspect the chain." description="A human-readable view of the flagship fixture’s provenance contract."><TruthNotice>This SHA-256 value is computed from the deterministic M1 golden PCM fixture. It proves a byte match only—not a real recording, authorship, consent, custody, or rights clearance.</TruthNotice></PageIntro><section className="surface-section section--studio"><Container><div className="record" data-print-record="provenance"><div className="record__top"><span>RESONANCE / PROVENANCE / V1</span><Badge tone="verified">Golden bytes computed</Badge></div><div className="digest"><span>{artifact.algorithm}</span><code>{artifact.digest}</code></div><DefinitionGrid items={[["Artifact",artifact.id],["Specimen",artifact.specimenId],["Recipe",artifact.recipeId],["Byte length",artifact.byteLength.toLocaleString("en-US")],["Source",artifact.source],["Rights",flagshipSpecimen.rightsStatus]]}/><div className="record__actions"><LinkButton href="/verify" tone="paper">Inspect artifact JSON</LinkButton><LinkButton href={`/instruments/${flagshipSpecimen.slug}`} tone="quiet">Return to specimen</LinkButton></div></div></Container></section><section className="surface-section"><Container><div className="surface-heading"><p className="eyebrow">Live byte verification</p><h2>Recompute the golden.</h2></div><ProvenanceInspector/></Container></section><section className="surface-section"><Container className="two-column"><div><p className="eyebrow">What this record can say</p><h2>Value integrity is narrow.</h2></div><div className="prose"><p>The verifier generates the canonical synthetic PCM in a worker, computes its SHA-256 with browser Web Crypto, and can demonstrate a deliberate one-bit mismatch.</p><p>Human claims still require signed records, documented custody, and qualified review outside this prototype.</p></div></Container></section></>;}

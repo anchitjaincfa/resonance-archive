@@ -11,13 +11,13 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       BUILD_YEAR: "2026"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Guard tripwires
         run: node scripts/guards/check.mjs --self-test
@@ -50,12 +50,15 @@ jobs:
       - name: Verify exported artifact
         if: steps.scaffold.outputs.application == 'true'
         run: test -f out/index.html && test -f out/prototype-manifest.json
-      - name: Install Chromium
+      - name: Install Playwright browsers
         if: steps.scaffold.outputs.application == 'true'
-        run: npm exec playwright install --with-deps chromium
-      - name: Chromium end-to-end tests
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
+      - name: Chromium end-to-end and interaction tests
         if: steps.scaffold.outputs.application == 'true'
         run: npm run test:e2e
-      - name: Route-wide axe tests
+      - name: Route-wide Chromium axe tests
         if: steps.scaffold.outputs.application == 'true'
         run: npm run test:axe
+      - name: Cross-browser worker golden verification
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:browser-goldens

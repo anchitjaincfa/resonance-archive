@@ -1,5 +1,8 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { PageIntro, SurfaceCard, TruthNotice } from "@/components/ProductSurface";
+import { Container } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Participation model" title="Many roles, visible credit" description="Describe future roles for performers, owners, community representatives, engineers, curators, and rights specialists." />;
+const roles = [["Performer","Shapes articulations, musical context, and playability; reviews credit and use boundaries."],["Instrument owner","Authorizes access and care conditions where ownership and performance rights differ."],["Community representative","Advises on cultural authority, appropriate uses, naming, context, and distribution limits where needed."],["Engineer + studio","Documents capture chain, environment, assignments, masters, and technical quality."],["Curator + builder","Turns musical decisions into a coherent map without erasing the source context."],["Rights specialist","Tests the chain of permission, commercial definitions, and release readiness."]] as const;
+
+export default function CollaboratorsPage() {
+  return <><PageIntro eyebrow="Collaborators / proposed roles" title="Credit the whole room." description="Rare-instrument software can require more than a performer and a microphone. The prototype makes each future role and decision boundary visible."><TruthNotice>These are role descriptions, not a team roster. No named people, institutions, endorsements, or working relationships are claimed.</TruthNotice></PageIntro><section className="surface-section"><Container><div className="surface-card-grid surface-card-grid--two">{roles.map(([title,description],index)=><SurfaceCard key={title} eyebrow={`Role ${String(index+1).padStart(2,"0")}`} title={title}><p>{description}</p></SurfaceCard>)}</div></Container></section><section className="closing"><Container className="closing-grid"><div><p className="eyebrow">Participation principle</p><h2>Expertise is not decoration.</h2></div><p>Future credits, contracts, approvals, and statements should reflect the people whose knowledge makes the title possible.</p></Container></section></>;
 }

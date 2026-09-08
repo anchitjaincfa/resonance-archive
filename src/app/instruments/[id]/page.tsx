@@ -1,11 +1,7 @@
 import { notFound } from "next/navigation";
+import { InstrumentAudioLab } from "@/components/InstrumentAudioLab";
+import { DefinitionGrid, SpecimenVisual, TruthNotice } from "@/components/ProductSurface";
 import { flagshipSpecimen } from "@/domain";
-
-export const dynamicParams = false;
-export function generateStaticParams() { return [{ id: flagshipSpecimen.slug }]; }
-
-export default async function InstrumentPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  if (id !== flagshipSpecimen.slug) notFound();
-  return <article className="mx-auto max-w-5xl px-6 py-20"><p className="text-xs font-semibold uppercase tracking-widest text-amber-800">{flagshipSpecimen.id} · synthetic specimen</p><h1 className="mt-5 font-serif text-6xl">{flagshipSpecimen.name}</h1><p className="mt-7 max-w-2xl text-lg leading-8">{flagshipSpecimen.summary}</p><div className="mt-10 border border-stone-500 p-6"><strong>{flagshipSpecimen.disclosure.label}</strong><p className="mt-2 text-stone-700">{flagshipSpecimen.disclosure.statement}</p></div></article>;
-}
+import { Badge, Container, LinkButton } from "@/ui";
+export const dynamicParams=false; export function generateStaticParams(){return[{id:flagshipSpecimen.slug}];}
+export default async function InstrumentPage({params}:{params:Promise<{id:string}>}){const{id}=await params;if(id!==flagshipSpecimen.slug)notFound();return <article><header className="specimen-hero" data-print-record="specimen"><Container className="specimen-hero__grid"><div><div className="card-meta"><Badge tone="accent">Synthetic flagship</Badge><span>{flagshipSpecimen.id}</span></div><h1>{flagshipSpecimen.name}</h1><p className="lede">{flagshipSpecimen.summary}</p><div className="actions"><LinkButton href="#listen">Play synthetic study</LinkButton><LinkButton href={`/instruments/${flagshipSpecimen.slug}/provenance`} tone="quiet">View provenance</LinkButton></div></div><SpecimenVisual label="FREE REED / STUDY"/></Container></header><section className="surface-section section--studio" id="listen"><Container><TruthNotice><strong>{flagshipSpecimen.disclosure.label}.</strong> {flagshipSpecimen.disclosure.statement} Every sound below is deterministic generated PCM and labeled at the transport.</TruthNotice><InstrumentAudioLab/></Container></section><section className="surface-section" id="map"><Container><div className="surface-heading"><p className="eyebrow">Playability map</p><h2>Designed around musical decisions.</h2><p>These schema-backed values describe the synthetic fixture, not an actual capture session.</p></div><DefinitionGrid items={[["Range",`MIDI ${flagshipSpecimen.range.lowestMidi}–${flagshipSpecimen.range.highestMidi}`],["Reference",`${flagshipSpecimen.tuningReferenceHz} Hz`],["Articulations",flagshipSpecimen.articulations.join(" · ")],["Velocity layers",flagshipSpecimen.velocityLayers],["Round robins",flagshipSpecimen.roundRobins],["Rights state",flagshipSpecimen.rightsStatus]]}/></Container></section></article>;}
