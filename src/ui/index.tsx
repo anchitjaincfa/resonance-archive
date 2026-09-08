@@ -1,0 +1,8 @@
+import type {ButtonHTMLAttributes,ReactNode} from "react";
+export const Container=({children,className=""}:{children:ReactNode;className?:string})=><div className={`container ${className}`}>{children}</div>;
+export const Badge=({children,tone="neutral"}:{children:ReactNode;tone?:"neutral"|"accent"})=><span className={`badge badge--${tone}`}>{children}</span>;
+export const Card=({children}:{children:ReactNode})=><article className="card">{children}</article>;
+export function Button({children,tone="ink",...props}:ButtonHTMLAttributes<HTMLButtonElement>&{children:ReactNode;tone?:"ink"|"paper"|"quiet"}){return <button className={`button button--${tone}`} {...props}>{children}</button>}
+export const LinkButton=({children,href,tone="ink"}:{children:ReactNode;href:string;tone?:"ink"|"paper"|"quiet"})=><a className={`button button--${tone}`} href={href}>{children}</a>;
+export const SectionHeader=({eyebrow,title,description}:{eyebrow:string;title:string;description?:string})=><header className="section-header"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description&&<p>{description}</p>}</header>;
+export const SyntheticDisclosure=({children="This experience uses clearly labeled synthetic media.",compact=false}:{children?:ReactNode;compact?:boolean})=><aside className={`disclosure ${compact?"compact":""}`} aria-label="Synthetic media disclosure"><b aria-hidden="true">AI</b><span>{children}</span></aside>;
