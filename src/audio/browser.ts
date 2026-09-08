@@ -13,10 +13,10 @@ export function recipeWithCentsOffset(recipe: SynthesisRecipe, cents: number): S
   return { ...recipe, phaseIncrement: recipe.phaseIncrement + delta };
 }
 
-export function canonicalBytesToFloat32(bytes: Uint8Array): Float32Array {
+export function canonicalBytesToFloat32(bytes: Uint8Array): Float32Array<ArrayBuffer> {
   if (bytes.byteLength === 0 || bytes.byteLength % 2 !== 0) throw new Error("Canonical PCM must contain complete 16-bit frames");
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const samples = new Float32Array(bytes.byteLength / 2);
+  const samples: Float32Array<ArrayBuffer> = new Float32Array(bytes.byteLength / 2);
   for (let index = 0; index < samples.length; index += 1) samples[index] = view.getInt16(index * 2, true) / 32_768;
   return samples;
 }
