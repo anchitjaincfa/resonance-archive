@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { goldenRecipes, recipeWithCentsOffset, startDualPcmTransport, waveformPeaks, type DualPcmTransport, type TuningVariant } from "@/audio";
-import { synthesizeInWorker } from "@/audio/client";
+import { synthesizeManyInWorker } from "@/audio/client";
 
 export function TuningWorkbench() {
   const [cents, setCents] = useState(14);
@@ -15,7 +15,7 @@ export function TuningWorkbench() {
   const reference = 440;
   const shifted = reference * Math.pow(2, cents / 1200);
 
-  useEffect(() => { const ticket = ++renderTicket.current; const stopActive = transport.current; transport.current = null; if (stopActive) void stopActive.stop(); const nativeRecipe = recipeWithCentsOffset(goldenRecipes.studyTone, cents); Promise.all([synthesizeInWorker(nativeRecipe), synthesizeInWorker(goldenRecipes.studyTone)]).then(([nativeResult,equalResult]) => { if (ticket !== renderTicket.current) return; const native = new Uint8Array(nativeResult.pcm); const equal = new Uint8Array(equalResult.pcm); setBuffers({native,equal}); setPeaks({native:waveformPeaks(native,48),equal:waveformPeaks(equal,48)}); setStatus("Ready — both buffers share one playhead when started"); }).catch(() => { if (ticket === renderTicket.current) setStatus("Synthetic A/B renderer unavailable"); }); return () => { renderTicket.current += 1; }; }, [cents]);
+  useEffect(() => { const ticket = ++renderTicket.current; const stopActive = transport.current; transport.current = null; if (stopActive) void stopActive.stop(); const nativeRecipe = recipeWithCentsOffset(goldenRecipes.studyTone, cents); synthesizeManyInWorker([nativeRecipe, goldenRecipes.studyTone]).then(([nativeResult,equalResult]) => { if (ticket !== renderTicket.current) return; const native = new Uint8Array(nativeResult.pcm); const equal = new Uint8Array(equalResult.pcm); setBuffers({native,equal}); setPeaks({native:waveformPeaks(native,48),equal:waveformPeaks(equal,48)}); setStatus("Ready — both buffers share one playhead when started"); }).catch(() => { if (ticket === renderTicket.current) setStatus("Synthetic A/B renderer unavailable"); }); return () => { renderTicket.current += 1; }; }, [cents]);
   useEffect(() => () => { const active=transport.current; transport.current=null; if(active) void active.stop(); }, []);
 
   const select = (next: TuningVariant) => { setVariant(next); transport.current?.select(next); setStatus(transport.current ? `Playing ${next === "native" ? "A / native-offset model" : "B / 12-TET"} — 35 ms crossfade` : "Ready — selection updated"); };

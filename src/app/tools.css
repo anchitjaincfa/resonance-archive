@@ -7,3 +7,5 @@
 .section--studio .disclosure{background:#252a27;border-color:#69716b;color:#f0ece1}.section--studio .disclosure strong{color:#fff}
 
 .qa-probe{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem}.qa-probe>summary{cursor:pointer;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.qa-probe__body{margin-top:1.5rem;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);background:var(--paper-bright)}.qa-probe__body h2{margin:.3rem 0;font:400 clamp(1.8rem,4vw,3rem)/1 var(--serif)}
+
+.audio-lab:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
