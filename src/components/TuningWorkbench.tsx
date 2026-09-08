@@ -19,7 +19,7 @@ export function TuningWorkbench() {
   useEffect(() => () => { const active=transport.current; transport.current=null; if(active) void active.stop(); }, []);
 
   const select = (next: TuningVariant) => { setVariant(next); transport.current?.select(next); setStatus(transport.current ? `Playing ${next === "native" ? "A / native-offset model" : "B / 12-TET"} — 35 ms crossfade` : "Ready — selection updated"); };
-  const play = async () => { if (!buffers) return; const old=transport.current; transport.current=null; if(old) await old.stop(); try { transport.current=await startDualPcmTransport(buffers.native,buffers.equal,variant); setStatus(`Playing ${variant === "native" ? "A / native-offset model" : "B / 12-TET"} — shared playhead`); } catch { setStatus("Web Audio could not start in this browser"); } };
+  const play = async () => { if (!buffers) return; const old=transport.current; transport.current=null; if(old) void old.stop(); try { transport.current=await startDualPcmTransport(buffers.native,buffers.equal,variant); setStatus(`Playing ${variant === "native" ? "A / native-offset model" : "B / 12-TET"} — shared playhead`); } catch { setStatus("Web Audio could not start in this browser"); } };
   const stop = async () => { const active=transport.current; transport.current=null; if(active) await active.stop(); setStatus("Stopped — A/B buffers remain ready"); };
 
   const shownPeaks=variant === "native" ? peaks.native : peaks.equal;
