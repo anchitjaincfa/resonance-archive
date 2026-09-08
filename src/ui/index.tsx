@@ -28,11 +28,11 @@ export function LinkButton({ children, href, tone = "ink" }: { children: ReactNo
   );
 }
 
-export function SectionHeader({ eyebrow, title, description, inverse = false }: { eyebrow: string; title: string; description?: string; inverse?: boolean }) {
+export function SectionHeader({ eyebrow, title, description, inverse = false, id }: { eyebrow: string; title: string; description?: string; inverse?: boolean; id?: string }) {
   return (
     <header className={`section-header ${inverse ? "section-header--inverse" : ""}`.trim()}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description ? <p className="section-description">{description}</p> : null}
     </header>
   );
