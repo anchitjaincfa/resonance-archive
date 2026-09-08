@@ -1,13 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-test("model and studio expose identical shared-calculator results for the same scenario", async ({ page }) => {
+const completeScenario = "?price=14900&units=400&refund=400&fee=500&fixed=1250000&share=2300";
+
+test("model and studio restore an identical complete shared-calculator scenario", async ({ page }) => {
   const values: string[] = [];
-  for (const route of ["/model?units=500&price=12900&share=2000", "/studio?units=500&price=12900&share=2000"]) {
-    await page.goto(route);
+  for (const route of ["/model", "/studio"]) {
+    await page.goto(`${route}${completeScenario}`);
+    await expect(page.getByText("Scenario loaded from this URL.")).toBeVisible();
+    await expect(page.getByLabel("Paid units input")).toHaveValue("400");
+    await expect(page.getByLabel("Concept price input")).toHaveValue("14900");
+    await expect(page.getByLabel("Performer share input")).toHaveValue("2300");
+
     const field = page.locator('[data-economics-field="performer-royalty"]');
     await expect(field).toBeVisible();
+    await expect(field).toHaveAttribute("data-cents", "1247428");
+    await expect(field).toHaveText("$12,474");
     values.push(await field.getAttribute("data-cents") ?? "");
   }
-  expect(values[0]).not.toBe("");
-  expect(values[1]).toBe(values[0]);
+  expect(values).toEqual(["1247428", "1247428"]);
 });
