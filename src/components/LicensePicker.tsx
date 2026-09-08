@@ -15,13 +15,16 @@ export function LicensePicker() {
   const [status, setStatus] = useState("Nothing has been saved.");
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(localLibraryKey);
-      if (!raw || raw.length > 10_000) return;
-      const parsed = localLibrarySchema.safeParse(JSON.parse(raw));
-      const saved = parsed.success ? parsed.data.entries.find((entry) => entry.specimenId === flagshipSpecimen.id) : undefined;
-      if (saved) { setSelected(saved.license); setStatus(`Saved locally: ${saved.license} concept license.`); }
-    } catch { window.localStorage.removeItem(localLibraryKey); }
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(localLibraryKey);
+        if (!raw || raw.length > 10_000) return;
+        const parsed = localLibrarySchema.safeParse(JSON.parse(raw));
+        const saved = parsed.success ? parsed.data.entries.find((entry) => entry.specimenId === flagshipSpecimen.id) : undefined;
+        if (saved) { setSelected(saved.license); setStatus(`Saved locally: ${saved.license} concept license.`); }
+      } catch { window.localStorage.removeItem(localLibraryKey); }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   function save() {
