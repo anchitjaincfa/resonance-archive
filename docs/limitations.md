@@ -4,19 +4,17 @@ Resonance Archive is an early-stage, local-first prototype. Do not describe it a
 
 ## Current boundaries
 
-- CI uses `npm install` until a lockfile exists, then switches to `npm ci`.
-- Typecheck, lint, unit, build, and E2E commands activate when matching package scripts exist. Absence is visible in logs and is not proof of quality.
-- The app is static/local-first. Server runtimes and network calls from deterministic core modules are prohibited.
+- Before `package.json` exists, CI reports documentation-only scaffold mode. Once it exists, an npm lockfile and every required typecheck, lint, unit, build, E2E, and axe script are mandatory.
+- The app is static/local-first. Server routes, middleware, server actions, request-bound Next.js APIs, and runtime networking are prohibited.
 - Browser-local storage is neither a backup nor a security boundary.
-- Fixture guards catch SSN-shaped values and non-reserved email domains; human review remains necessary.
+- Synthetic-ID and adjacent-disclosure guards catch mechanical violations; human review remains necessary.
 - Determinism requires injected clocks, seeds, and identifiers. Guards catch common, not all, entropy sources.
 - Security headers reduce common browser risks but do not replace threat modeling. The initial CSP permits inline code/styles for framework compatibility and should be tightened.
-- Local Markdown links are checked; external links are not fetched.
-- Binary artifacts are excluded from Git and should be generated or remotely hosted.
+- Authored binary artifacts are excluded from Git. Deterministic media must be generated from source.
 
 ## Branch and release controls
 
-The Main guard validates PRs targeting `main`, repository privacy, and policies. A GitHub ruleset must still require checks and block direct pushes; workflows cannot enforce settings by themselves.
+The Main guard validates PRs targeting `main`, repository privacy, repository policy, and tripwires. A GitHub ruleset must still require checks and block direct pushes; workflows cannot enforce settings by themselves.
 
 ## Remote-only workflow
 

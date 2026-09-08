@@ -16,3 +16,4 @@ jobs:
         env: { EXPECTED_VISIBILITY: private }
         run: node scripts/guards/main-guard.mjs
       - run: node scripts/guards/check.mjs --self-test
+      - run: node scripts/guards/check.mjs

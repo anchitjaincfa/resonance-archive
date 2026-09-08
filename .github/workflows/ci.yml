@@ -2,57 +2,55 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  quality:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            npm-shrinkwrap.json
-      - run: node scripts/guards/check.mjs --self-test
-      - name: Install dependencies
-        if: ${{ hashFiles('package.json') != '' }}
+        with: { node-version: 22 }
+      - name: Guard tripwires
+        run: node scripts/guards/check.mjs --self-test
+      - name: Repository policy
+        run: node scripts/guards/check.mjs
+      - id: scaffold
+        shell: bash
         run: |
-          if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then npm ci --no-audit --no-fund; else echo "::warning::No lockfile; using npm install."; npm install --no-audit --no-fund; fi
+          if [[ -f package.json ]]; then
+            echo "application=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "application=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Documentation-only scaffold; application checks are inactive."
+          fi
+      - name: Install locked dependencies
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm ci --no-audit --no-fund
       - name: Typecheck
-        if: ${{ hashFiles('package.json') != '' }}
-        run: npm run typecheck --if-present
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run typecheck
       - name: Lint
-        if: ${{ hashFiles('package.json') != '' }}
-        run: npm run lint --if-present
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run lint
       - name: Unit tests
-        if: ${{ hashFiles('package.json') != '' }}
-        run: |
-          if node -e "const p=require('./package.json');process.exit(p.scripts?.['test:unit']?0:1)"; then npm run test:unit; else npm test --if-present; fi
-      - name: Build
-        if: ${{ hashFiles('package.json') != '' }}
-        run: npm run build --if-present
-  e2e:
-    name: E2E (activates when configured)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - id: detect
-        run: |
-          if [[ -f package.json ]] && node -e "const p=require('./package.json');process.exit(p.scripts?.['test:e2e']?0:1)"; then echo "enabled=true" >> "$GITHUB_OUTPUT"; else echo "enabled=false" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.detect.outputs.enabled == 'true'
-        run: |
-          if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-      - if: steps.detect.outputs.enabled == 'true'
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:unit
+      - name: Production build
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run build
+      - name: Install Chromium
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm exec playwright install --with-deps chromium
+      - name: Chromium end-to-end tests
+        if: steps.scaffold.outputs.application == 'true'
         run: npm run test:e2e
+      - name: Route-wide axe tests
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:axe
