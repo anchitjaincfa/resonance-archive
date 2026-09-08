@@ -1,3 +1,5 @@
+@import "./surfaces.css";
+@import "./tools.css";
 @import "tailwindcss";
 
 :root {

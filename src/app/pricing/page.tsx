@@ -1,5 +1,7 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { LicensePicker } from "@/components/LicensePicker";
+import { PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { Container } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Indicative packaging" title="Simple license concepts" description="Compare illustrative personal, professional, and institutional terms. Checkout is not built." />;
+export default function PricingPage() {
+  return <><PageIntro eyebrow="Pricing / illustrative only" title="One instrument. Clear use." description="Test how a future title could separate creator, studio, and institutional use without hiding the boundaries."><TruthNotice>Prices, terms, and the specimen are synthetic illustrative assumptions. There is no product for sale, checkout, payment collection, fulfillment, tax calculation, or license grant.</TruthNotice></PageIntro><section className="surface-section"><Container className="pricing-grid"><div><p className="eyebrow">Reed Harmonium Study · SYN-HRM-0001</p><h2>Choose for the work, not the format.</h2><p className="prose">Every concept tier imagines the same playable instrument and provenance record. The intended distinction is who may use it—not reduced sound quality.</p><ul className="check-list"><li>Same imagined sample content</li><li>Perpetual use in released work</li><li>No resale or model training</li><li>Terms require legal review</li></ul></div><LicensePicker/></Container></section><section className="surface-section section--paper"><Container><div className="surface-heading"><p className="eyebrow">Not included</p><h2>The prototype stops before commerce.</h2></div><div className="rule-grid"><p>Payment credentials</p><p>Tax or VAT handling</p><p>Serials and fulfillment</p><p>Refund processing</p></div></Container></section></>;
 }
