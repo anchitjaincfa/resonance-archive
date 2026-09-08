@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --paper: #f0ece1;
   --paper-bright: #faf7ef;
@@ -6,8 +8,6 @@
   --line: #c8c1b2;
   --acid: #d8f24a;
   --brass: #c99538;
-  --blue: #8da7b7;
-  --rose: #c88f84;
   --studio: #171b19;
   --studio-line: #3d443f;
   --verified: #75bf87;
@@ -77,15 +77,13 @@ a:hover { text-decoration: underline; text-underline-offset: .32em; }
 .button--paper { background: var(--paper-bright); color: var(--ink); }
 .button--quiet { background: transparent; }
 .button:disabled { cursor: not-allowed; opacity: .55; }
-.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.catalog-grid { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 31rem; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; background: var(--paper); }
 .instrument-art { position: relative; width: calc(100% + 3rem); aspect-ratio: 1.22; margin: -1.5rem -1.5rem 1.5rem; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--ink); }
 .instrument-art span { position: absolute; top: 1rem; left: 1rem; font-size: .62rem; font-weight: 900; }
 .instrument-art i { position: absolute; width: 48%; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; }
 .instrument-art i:last-child { width: 22%; background: repeating-radial-gradient(circle, transparent 0 6px, #17171333 7px 8px); }
 .instrument-art--ochre { background: #d8b66f; }
-.instrument-art--blue { background: var(--blue); }
-.instrument-art--rose { background: var(--rose); }
 .card-meta { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: var(--muted); font-size: .56rem; font-weight: 800; letter-spacing: .06em; }
 .card h3 { margin: .9rem 0 .25rem; font: 400 1.8rem/1.05 var(--serif); }
 .card p { margin: .25rem 0; color: var(--muted); }
@@ -142,7 +140,6 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .hero-grid, .method-grid, .provenance-grid { grid-template-columns: 1fr; }
   .hero-grid { padding-top: 4rem; }
   .hero-art { min-height: 470px; }
-  .catalog-grid { grid-template-columns: 1fr; }
   .instrument-art { aspect-ratio: 2; }
   .closing-grid { grid-template-columns: 1fr; }
 }

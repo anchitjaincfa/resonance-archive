@@ -1,7 +1,8 @@
-import type { InstrumentSpecimen, PrototypeManifest } from "./contracts";
+import manifestJson from "../../public/prototype-manifest.json";
+import { instrumentSpecimenSchema, prototypeManifestSchema } from "./contracts";
 
-export const flagshipSpecimen = {
-  // Synthetic identifier; the required user-facing disclosure is stored below.
+export const flagshipSpecimen = instrumentSpecimenSchema.parse({
+  // Synthetic identifier; the adjacent disclosure is part of this same validated record.
   id: "SYN-HRM-0001",
   slug: "reed-harmonium-study",
   name: "Reed Harmonium Study",
@@ -28,101 +29,6 @@ export const flagshipSpecimen = {
     digest: "01cb5b38d02a3cb6e9f09d65e7e0ace1236bbeede17de885694be769078f6b2b",
     source: "deterministic-synthetic-pcm",
   },
-} satisfies InstrumentSpecimen;
+});
 
-export const prototypeManifest = {
-  version: 1,
-  status: "vision-prototype",
-  built: ["route scaffold", "domain validation", "static export configuration", "security headers", "automated test foundation", "deterministic PCM engine", "browser SHA-256 verification", "shared economics calculator", "validated local state"],
-  simulated: ["catalog specimen", "rights workflow", "economics outputs"],
-  synthetic: ["identifiers", "entities", "instrument metadata", "metrics", "audio claims"],
-  deferred: ["deep route experiences", "recorded audio", "commerce", "accounts", "uploads", "network services", "performer contracts"],
-  constraints: { serverRoutes: false, externalRuntimeRequests: false, realPeopleOrPartners: false },
-  routes: [
-    {
-      "path": "/",
-      "status": "built",
-      "detail": "Editorial M0 shell implemented."
-    },
-    {
-      "path": "/discover",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/instruments/[id]",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/instruments/[id]/provenance",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/verify",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/lab/tuning",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/submit",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/library",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/studio",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/model",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/rights",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/pricing",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/roadmap",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/about",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/collaborators",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/manifest",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/prototype-manifest.json",
-      "status": "built",
-      "detail": "Static honesty manifest implemented."
-    }
-  ],
-} satisfies PrototypeManifest;
+export const prototypeManifest = prototypeManifestSchema.parse(manifestJson);

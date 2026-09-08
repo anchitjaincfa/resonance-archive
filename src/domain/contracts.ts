@@ -50,7 +50,7 @@ export const prototypeManifestSchema = z.object({
   deferred: z.array(z.string()),
   routes: z.array(z.object({
     path: z.string().startsWith("/"),
-    status: z.enum(["built", "deferred"]),
+    status: z.enum(["built", "scaffold", "deferred"]),
     detail: z.string().min(1),
   })),
   constraints: z.object({

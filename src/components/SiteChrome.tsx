@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { flagshipSpecimen } from "@/domain";
 import { Container, PrototypeDisclosure } from "../ui";
+
+const BUILD_YEAR = process.env.NEXT_PUBLIC_BUILD_YEAR ?? "2026";
 
 const primaryLinks = [
   ["Discover", "/discover"],
@@ -43,7 +46,7 @@ export function SiteFooter() {
           <nav aria-label="Explore">
             <b>Explore</b>
             <Link href="/discover">Concept catalog</Link>
-            <Link href="/instruments/reed-harmonium-study">Synthetic flagship specimen</Link>
+            <Link href={`/instruments/${flagshipSpecimen.slug}`}>Synthetic flagship specimen</Link>
             <Link href="/verify">Verify provenance</Link>
             <Link href="/library">Local library</Link>
           </nav>
@@ -59,7 +62,7 @@ export function SiteFooter() {
           All people, instruments, institutions, identifiers, metrics, and statements shown in this prototype are synthetic unless explicitly identified otherwise.
         </PrototypeDisclosure>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Resonance Archive</span>
+          <span>© {BUILD_YEAR} Resonance Archive</span>
           <span>System fonts · no external media · no tracking</span>
         </div>
       </Container>

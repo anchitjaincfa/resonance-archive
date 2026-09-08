@@ -2,20 +2,21 @@
   "version": 1,
   "status": "vision-prototype",
   "built": [
-    "route scaffold",
+    "editorial home shell",
+    "canonical manifest",
     "domain validation",
     "static export configuration",
     "security headers",
     "automated test foundation",
-    "deterministic PCM engine",
-    "browser SHA-256 verification",
+    "deterministic synthetic PCM core",
+    "browser SHA-256 verification helper",
+    "provenance artifact schema",
     "shared economics calculator",
-    "validated local state"
+    "validated local state utilities"
   ],
   "simulated": [
     "catalog specimen",
-    "rights workflow",
-    "economics outputs"
+    "economics projections"
   ],
   "synthetic": [
     "identifiers",
@@ -31,7 +32,8 @@
     "accounts",
     "uploads",
     "network services",
-    "performer contracts"
+    "performer contracts",
+    "rights workflow"
   ],
   "constraints": {
     "serverRoutes": false,
@@ -46,83 +48,83 @@
     },
     {
       "path": "/discover",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/instruments/[id]",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/instruments/[id]/provenance",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M1 renders a computed synthetic provenance record preview; the deeper interactive experience is deferred."
     },
     {
       "path": "/verify",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M1 includes the browser SHA-256 verification helper; the interactive verifier experience is deferred."
     },
     {
       "path": "/lab/tuning",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M1 includes the deterministic PCM core; the interactive tuning lab is deferred."
     },
     {
       "path": "/submit",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/library",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/studio",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M1 renders a shared-calculator projection preview; the full local workspace is deferred."
     },
     {
       "path": "/model",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M1 renders the same shared-calculator projection preview; the full interactive model is deferred."
     },
     {
       "path": "/rights",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/pricing",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/roadmap",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/about",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/collaborators",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/manifest",
       "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "detail": "Human-readable view of the canonical honesty manifest implemented."
     },
     {
       "path": "/prototype-manifest.json",
       "status": "built",
-      "detail": "Static honesty manifest implemented."
+      "detail": "Canonical machine-readable honesty manifest implemented."
     }
   ]
 }
