@@ -79,7 +79,7 @@ export default function Home() {
           <div className="proof-panel" aria-label="Illustrative provenance record">
             <div className="proof-top"><span>PROVENANCE RECORD</span><Badge tone="verified">Computed in specimen</Badge></div>
             <div className="waveform" aria-hidden="true">{[22,38,65,48,82,55,92,44,71,34,61,87,52,73,29,47,77,58,36,68,43,84,54,31].map((height,index)=><i key={index} style={{height:`${height}%`}} />)}</div>
-            <dl><div><dt>Asset</dt><dd>SYN-HRM-0001 / A3 / pluck</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
+            <dl><div><dt>Asset</dt><dd>SYN-HRM-0001 · synthetic / A3 / pluck</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
           </div>
           <div>
             <p className="eyebrow">Proof, not promises / 03</p>
