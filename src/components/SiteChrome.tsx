@@ -44,7 +44,7 @@ export function SiteFooter() {
           <nav aria-label="Explore">
             <b>Explore</b>
             <a href="/discover">Concept catalog</a>
-            <a href="/instruments/SYN-KRA-0001">Flagship specimen</a>
+            <a href="/instruments/SYN-KRA-0001">Synthetic flagship specimen</a>
             <a href="/verify">Verify provenance</a>
             <a href="/library">Local library</a>
           </nav>
