@@ -5,9 +5,9 @@ import { calculateEconomics, referenceScenario } from "@/economics";
 
 const money=(cents:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(cents/100);
 export function EconomicsWorkbench(){
-  const [paidUnits,setPaidUnits]=useState(referenceScenario.paidUnits);
-  const [priceCents,setPriceCents]=useState(referenceScenario.priceCents);
-  const [performerShareBps,setPerformerShareBps]=useState(referenceScenario.performerShareBps);
+  const [paidUnits,setPaidUnits]=useState<number>(referenceScenario.paidUnits);
+  const [priceCents,setPriceCents]=useState<number>(referenceScenario.priceCents);
+  const [performerShareBps,setPerformerShareBps]=useState<number>(referenceScenario.performerShareBps);
   const assumptions={...referenceScenario,paidUnits,priceCents,performerShareBps};
   const result=calculateEconomics(assumptions);
   const outputs=[["Projected gross",result.grossReceiptsCents],["Projected net receipts",result.netReceiptsCents],["Projected performer share",result.performerRoyaltyCents],["Projected result after fixed costs",result.profitAfterFixedCostsCents]] as const;
