@@ -134,6 +134,9 @@ function selfTest(){
   const missing={...good};const missingManifest=JSON.parse(missing["public/prototype-manifest.json"]);missingManifest.routes=missingManifest.routes.filter(route=>route.path!=="/discover");missing["public/prototype-manifest.json"]=JSON.stringify(missingManifest);trip("planned route",missing,"missing planned route /discover");
   const builtNoPage={...good};const builtManifest=JSON.parse(builtNoPage["public/prototype-manifest.json"]);builtManifest.routes.find(route=>route.path==="/discover").status="built";builtManifest.routes.find(route=>route.path==="/discover").detail="Built discover.";builtNoPage["public/prototype-manifest.json"]=JSON.stringify(builtManifest);trip("built without page",builtNoPage,"built route /discover has no page");
   trip("route inventory",{...good,"src/app/discover/page.tsx":"export default function Page(){return null}"},"has no exported product route");
+  trip("manifest single source",{...good,"src/domain/fixtures.ts":"export const prototypeManifest = {};"},"public manifest must be the single source");
+  trip("Tailwind import",{...good,"src/app/globals.css":":root {}"},"Tailwind v4 requires");
+  trip("instrument ID href",{"src/app/page.tsx":'<a href="/instruments/SYN-ABC-0001">Synthetic specimen</a>'},"validated specimen slug");
   console.log("Guard tripwires passed.");
 }
 if(process.argv.includes("--self-test")){try{selfTest()}catch(error){console.error(`::error title=guard-tripwire::${error.message}`);process.exitCode=1}}

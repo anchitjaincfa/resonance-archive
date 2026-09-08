@@ -11,9 +11,7 @@
   ],
   "simulated": [
     "catalog specimen",
-    "provenance digest",
-    "rights workflow",
-    "economics outputs"
+    "provenance digest"
   ],
   "synthetic": [
     "identifiers",
@@ -29,7 +27,9 @@
     "accounts",
     "uploads",
     "network services",
-    "performer contracts"
+    "performer contracts",
+    "rights workflow",
+    "economics outputs"
   ],
   "constraints": {
     "serverRoutes": false,
