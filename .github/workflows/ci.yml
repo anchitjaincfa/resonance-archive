@@ -52,7 +52,7 @@ jobs:
         run: test -f out/index.html && test -f out/prototype-manifest.json
       - name: Install Playwright browsers
         if: steps.scaffold.outputs.application == 'true'
-        run: npm exec playwright install --with-deps chromium firefox webkit
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
       - name: Chromium end-to-end tests
         if: steps.scaffold.outputs.application == 'true'
         run: npm run test:e2e
