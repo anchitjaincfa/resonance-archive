@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -22,9 +23,9 @@ export function Button({ children, className = "", tone = "ink", ...props }: But
 
 export function LinkButton({ children, href, tone = "ink" }: { children: ReactNode; href: string; tone?: "ink" | "paper" | "quiet" }) {
   return (
-    <a className={`button button--${tone}`} href={href}>
+    <Link className={`button button--${tone}`} href={href}>
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -40,7 +41,7 @@ export function SectionHeader({ eyebrow, title, description, inverse = false, id
 
 export function PrototypeDisclosure({ children, compact = false, inverse = false }: { children: ReactNode; compact?: boolean; inverse?: boolean }) {
   return (
-    <div className={`disclosure ${compact ? "disclosure--compact" : ""} ${inverse ? "disclosure--inverse" : ""}`.trim()} role="note" aria-label="Prototype disclosure">
+    <div className={`disclosure ${compact ? "disclosure--compact" : ""} ${inverse ? "disclosure--inverse" : ""}`.trim()} role="note">
       <span className="disclosure__mark" aria-hidden="true">i</span>
       <span>{children}</span>
     </div>

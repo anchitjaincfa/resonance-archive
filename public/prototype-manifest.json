@@ -2,33 +2,37 @@
   "version": 1,
   "status": "vision-prototype",
   "built": [
-    "route scaffold",
-    "domain validation",
-    "static export configuration",
-    "security headers",
-    "automated test foundation"
+    "editorial home and discovery surfaces",
+    "flagship specimen presentation and sample-map fixture",
+    "provenance record presentation and local JSON schema inspector",
+    "analytical cents comparison",
+    "four-step local-only rights gate",
+    "validated local concept library and indicative license picker",
+    "studio and economics presentation layers",
+    "rights, pricing, collaborator, about, roadmap, and manifest content",
+    "domain validation, static export, security policy, and automated test foundation"
   ],
   "simulated": [
-    "catalog specimen",
-    "provenance digest",
-    "rights workflow",
-    "economics outputs"
+    "synthetic catalog specimen",
+    "fixture provenance digest",
+    "proposal readiness summary",
+    "license choice and local library state",
+    "release assumptions and economics snapshot"
   ],
   "synthetic": [
     "identifiers",
     "entities",
     "instrument metadata",
-    "metrics",
-    "audio claims"
+    "prices and metrics",
+    "audio and commercial claims"
   ],
   "deferred": [
-    "deep route experiences",
+    "deterministic PCM engine and playback",
+    "digest recomputation against supplied PCM bytes",
+    "shared interactive M1 economics calculation",
     "recorded audio",
-    "commerce",
-    "accounts",
-    "uploads",
-    "network services",
-    "performer contracts"
+    "commerce, accounts, uploads, and network services",
+    "performer contracts and real-world rights clearance"
   ],
   "constraints": {
     "serverRoutes": false,
@@ -36,90 +40,22 @@
     "realPeopleOrPartners": false
   },
   "routes": [
-    {
-      "path": "/",
-      "status": "built",
-      "detail": "Editorial M0 shell implemented."
-    },
-    {
-      "path": "/discover",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/instruments/[id]",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/instruments/[id]/provenance",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/verify",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/lab/tuning",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/submit",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/library",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/studio",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/model",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/rights",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/pricing",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/roadmap",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/about",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/collaborators",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/manifest",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
-    },
-    {
-      "path": "/prototype-manifest.json",
-      "status": "built",
-      "detail": "Static honesty manifest implemented."
-    }
+    { "path": "/", "status": "built", "detail": "Editorial product home implemented with synthetic disclosures." },
+    { "path": "/discover", "status": "built", "detail": "Sparse synthetic catalog presentation implemented; only the flagship has detail." },
+    { "path": "/instruments/[id]", "status": "built", "detail": "Flagship fixture detail and presentation-only transport implemented; audio playback is deferred." },
+    { "path": "/instruments/[id]/provenance", "status": "built", "detail": "Human-readable fixture provenance record implemented; it is not real-world proof." },
+    { "path": "/verify", "status": "built", "detail": "Local JSON schema inspection implemented; digest recomputation is deferred." },
+    { "path": "/lab/tuning", "status": "built", "detail": "Interactive analytical cents and frequency comparison implemented; audio is deferred." },
+    { "path": "/submit", "status": "built", "detail": "Four-step in-memory rights-gate rehearsal implemented; nothing is transmitted or saved." },
+    { "path": "/library", "status": "built", "detail": "Validated, versioned, resettable device-only concept library implemented." },
+    { "path": "/studio", "status": "built", "detail": "Visible-assumption scenario presentation implemented; canonical M1 calculation is deferred." },
+    { "path": "/model", "status": "built", "detail": "Static synthetic projection presentation implemented; interactive shared calculation is deferred." },
+    { "path": "/rights", "status": "built", "detail": "Rights and commercial-principles methodology content implemented." },
+    { "path": "/pricing", "status": "built", "detail": "Indicative license comparison and local choice implemented; commerce is absent." },
+    { "path": "/roadmap", "status": "built", "detail": "Milestone and real-world gate status presentation implemented." },
+    { "path": "/about", "status": "built", "detail": "Project thesis and prototype boundaries implemented." },
+    { "path": "/collaborators", "status": "built", "detail": "Role-based future participation model implemented without claiming real collaborators." },
+    { "path": "/manifest", "status": "built", "detail": "Human-readable honesty manifest view implemented." },
+    { "path": "/prototype-manifest.json", "status": "built", "detail": "Canonical machine-readable honesty manifest implemented." }
   ]
 }
