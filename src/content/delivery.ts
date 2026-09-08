@@ -9,6 +9,8 @@ export type DeliveryMilestone = {
   routePaths?: readonly string[];
 };
 
+export const PRODUCTION_READINESS_CLAIM = "production deployment dpl_Hz4GHvce7NM3sRsyrjHaeneDSD5q is READY at https://resonance-archive-rho.vercel.app with public HTTP and security headers verified";
+
 const m2Routes = [
   "/discover",
   "/instruments/[id]",
@@ -28,6 +30,7 @@ function statusForRoutes(manifest: PrototypeManifest, routePaths: readonly strin
 }
 
 export function createDeliveryMilestones(manifest: PrototypeManifest): readonly DeliveryMilestone[] {
+  const productionReady = manifest.built.includes(PRODUCTION_READINESS_CLAIM);
   return [
     {
       id: "M0",
@@ -71,8 +74,10 @@ export function createDeliveryMilestones(manifest: PrototypeManifest): readonly 
     {
       id: "M6",
       title: "Production proof",
-      status: "Deferred",
-      detail: "Deployment, public HTTP and security-header verification, real recordings, rights clearance, accounts, and commerce are deferred.",
+      status: productionReady ? "Built" : "In progress",
+      detail: productionReady
+        ? "The production deployment is READY and public HTTP and security headers are verified. Real recordings, rights clearance, accounts, and commerce remain deferred."
+        : "Production deployment and public verification have not both been recorded in the canonical manifest.",
     },
   ];
 }
