@@ -1,0 +1,56 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, "feat/**"]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Guard tripwires
+        run: node scripts/guards/check.mjs --self-test
+      - name: Repository policy
+        run: node scripts/guards/check.mjs
+      - id: scaffold
+        shell: bash
+        run: |
+          if [[ -f package.json ]]; then
+            echo "application=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "application=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Documentation-only scaffold; application checks are inactive."
+          fi
+      - name: Install locked dependencies
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run typecheck
+      - name: Lint
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run lint
+      - name: Unit tests
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:unit
+      - name: Production build
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run build
+      - name: Install Chromium
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm exec playwright install --with-deps chromium
+      - name: Chromium end-to-end tests
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:e2e
+      - name: Route-wide axe tests
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:axe
