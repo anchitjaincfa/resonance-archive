@@ -1,5 +1,8 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { Container, LinkButton } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Scenario workspace" title="Plan a release" description="Model a title using visible assumptions shared with the economics view." />;
+const assumptions = [["Session + capture", "$12,000"],["Editing + implementation", "$8,500"],["Launch + support", "$4,500"],["Concept unit price", "$129"],["Performer share", "20% of net receipts"],["Scenario units", "250"]] as const;
+
+export default function StudioPage() {
+  return <><PageIntro eyebrow="Studio / scenario workspace" title="Plan before the session." description="A transparent release worksheet that keeps creative scope, rights gates, and economics in one view."><TruthNotice>All values below are an illustrative snapshot. Controls and shared calculations will connect only through the canonical M1 economics module; this page does not calculate independently.</TruthNotice></PageIntro><section className="surface-section section--studio"><Container className="workbench"><aside><p className="eyebrow">Synthetic scenario · SYN-SCN-0001</p><h2>Flagship study</h2><p>One deeply mapped free-reed title with a small professional launch.</p><nav aria-label="Scenario sections"><a href="#assumptions">01 Assumptions</a><a href="#gates">02 Stage gates</a><a href="/model">03 Projection</a></nav></aside><div><div className="workbench__header"><span>Visible assumptions</span><span>Snapshot / not computed</span></div><dl className="assumption-list" id="assumptions">{assumptions.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><div className="gate-panel" id="gates"><p className="eyebrow">Next required gate</p><h3>G0 · Rights, format, and real costs</h3><p>Signed grants, cultural consent where applicable, assignments, legal review, actual quotes, and title-level economics are required before capture.</p></div><LinkButton href="/model" tone="paper">Inspect projected model</LinkButton></div></Container></section></>;
 }
