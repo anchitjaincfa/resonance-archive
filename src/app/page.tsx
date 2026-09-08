@@ -1,7 +1,7 @@
 import { Badge, Card, Container, LinkButton, PrototypeDisclosure, SectionHeader } from "../ui";
 
 const conceptInstruments = [
-  { id: "SYN-KRA-0001", name: "Kra Chapei", origin: "Mainland Southeast Asia", detail: "Plucked strings · microtonal", color: "ochre" },
+  { id: "SYN-HRM-0001", name: "Reed Harmonium Study", origin: "Mainland Southeast Asia", detail: "Plucked strings · microtonal", color: "ochre" },
   { id: "SYN-VRN-0002", name: "Varuna Horn", origin: "Synthetic concept region", detail: "Air column · sustained", color: "blue" },
   { id: "SYN-TAM-0003", name: "Tama Frame", origin: "Synthetic concept region", detail: "Membrane · hand percussion", color: "rose" },
 ] as const;
@@ -23,7 +23,7 @@ export default function Home() {
             <p className="lede">A vision for a catalog built with exceptional musicians: playable sample libraries in native tunings, with provenance and fair participation carried into every title.</p>
             <div className="actions">
               <LinkButton href="/discover">Explore concept catalog <span aria-hidden="true">↗</span></LinkButton>
-              <LinkButton href="/instruments/SYN-KRA-0001" tone="quiet">Open flagship specimen</LinkButton>
+              <LinkButton href="/instruments/reed-harmonium-study" tone="quiet">Open flagship specimen</LinkButton>
             </div>
             <p className="hero-footnote">Concept experience only. The audio demonstrations are deterministic synthesis, not captured instruments.</p>
           </div>
@@ -33,8 +33,8 @@ export default function Home() {
             <div className="specimen-sheet">
               <div className="sheet-meta"><span>SPECIMEN / 001</span><span>44.1 KHZ</span></div>
               <div className="string-map" aria-hidden="true">{[28, 46, 61, 78, 91, 69, 52, 36].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div>
-              <div><p className="sheet-label">Concept instrument</p><h2>Kra Chapei</h2><p>Four strings / native tuning map</p></div>
-              <div className="sheet-footer"><span>SYN-KRA-0001</span><span>SYNTHETIC CONCEPT</span></div>
+              <div><p className="sheet-label">Concept instrument</p><h2>Reed Harmonium Study</h2><p>Free reed / synthetic tuning map</p></div>
+              <div className="sheet-footer"><span>SYN-HRM-0001</span><span>SYNTHETIC CONCEPT</span></div>
             </div>
           </div>
         </Container>
@@ -79,13 +79,13 @@ export default function Home() {
           <div className="proof-panel" aria-label="Illustrative provenance record">
             <div className="proof-top"><span>PROVENANCE RECORD</span><Badge tone="verified">Computed in specimen</Badge></div>
             <div className="waveform" aria-hidden="true">{[22,38,65,48,82,55,92,44,71,34,61,87,52,73,29,47,77,58,36,68,43,84,54,31].map((height,index)=><i key={index} style={{height:`${height}%`}} />)}</div>
-            <dl><div><dt>Asset</dt><dd>SYN-KRA-0001 / A3 / pluck</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
+            <dl><div><dt>Asset</dt><dd>SYN-HRM-0001 / A3 / pluck</dd></div><div><dt>Source</dt><dd>Generated PCM placeholder</dd></div><div><dt>Integrity</dt><dd>SHA-256 in specimen</dd></div></dl>
           </div>
           <div>
             <p className="eyebrow">Proof, not promises / 03</p>
             <h2>Hear the sound. Inspect the chain.</h2>
             <p>Each eventual title is intended to connect what you hear to its session recipe, permissions, transformations, and integrity record. The flagship prototype makes that model testable with generated audio.</p>
-            <LinkButton href="/instruments/SYN-KRA-0001/provenance" tone="quiet">Inspect provenance model <span aria-hidden="true">↗</span></LinkButton>
+            <LinkButton href="/instruments/reed-harmonium-study/provenance" tone="quiet">Inspect provenance model <span aria-hidden="true">↗</span></LinkButton>
           </div>
         </Container>
       </section>
