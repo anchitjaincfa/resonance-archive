@@ -1,5 +1,8 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { PageIntro, TruthNotice } from "@/components/ProductSurface";
+import { Container } from "@/ui";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Unit economics" title="Test the assumptions" description="Explore projected costs, receipts, and performer participation without implying real sales." />;
+const outputs = [["Illustrative gross", "$32,250"],["Modeled variable costs", "$3,225"],["Illustrative net receipts", "$29,025"],["Projected performer share", "$5,805"]] as const;
+
+export default function ModelPage() {
+  return <><PageIntro eyebrow="Model / projection snapshot" title="Make the assumptions visible." description="A presentation layer for title economics and performer participation, ready to consume one shared calculation contract."><TruthNotice>These values are static illustrative outputs, not live business results. Interactive calculation is intentionally deferred to the canonical M1 module so Studio and Model cannot drift.</TruthNotice></PageIntro><section className="surface-section"><Container><div className="model-layout"><div className="model-inputs"><p className="eyebrow">Inputs shown in scenario</p><label>Units <output>250</output><input type="range" min="0" max="1000" value="250" disabled /></label><label>Concept price <output>$129</output><input type="range" min="49" max="249" value="129" disabled /></label><label>Performer share <output>20%</output><input type="range" min="0" max="50" value="20" disabled /></label><p className="microcopy">Controls are disabled until backed by the shared calculator.</p></div><div className="model-output"><p className="eyebrow">Projected / synthetic scenario</p>{outputs.map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></div><div className="formula-note"><span>Visible relationship</span><code>performer share = net receipts × participation rate</code><p>Deductions and definitions remain subject to commercial and legal review.</p></div></Container></section></>;
 }
