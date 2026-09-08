@@ -1,5 +1,4 @@
-import { RoutePlaceholder } from "@/components/RoutePlaceholder";
+import { calculateEconomics, referenceScenario } from "@/economics";
 
-export default function Page() {
-  return <RoutePlaceholder eyebrow="Unit economics" title="Test the assumptions" description="Explore projected costs, receipts, and performer participation without implying real sales." />;
-}
+const money = (cents: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
+export default function ModelPage() { const result = calculateEconomics(referenceScenario); return <section className="mx-auto max-w-5xl px-6 py-20"><p className="text-xs font-semibold uppercase tracking-widest text-amber-800">Assumption-driven projection</p><h1 className="mt-5 font-serif text-6xl">Unit economics</h1><p className="mt-6 text-stone-700">Every amount is derived from visible synthetic assumptions in integer cents.</p><dl className="mt-10 grid gap-5 sm:grid-cols-2"><div className="border p-5"><dt>Projected gross receipts</dt><dd className="text-2xl">{money(result.grossReceiptsCents)}</dd></div><div className="border p-5"><dt>Projected net receipts</dt><dd className="text-2xl">{money(result.netReceiptsCents)}</dd></div><div className="border p-5"><dt>Projected performer share</dt><dd className="text-2xl">{money(result.performerRoyaltyCents)}</dd></div><div className="border p-5"><dt>Projected result after fixed costs</dt><dd className="text-2xl">{money(result.profitAfterFixedCostsCents)}</dd></div></dl></section>; }

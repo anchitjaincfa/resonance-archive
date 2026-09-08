@@ -7,11 +7,16 @@
     "domain validation",
     "static export configuration",
     "security headers",
-    "automated test foundation"
+    "automated test foundation",
+    "deterministic synthetic PCM core",
+    "browser SHA-256 verification helper",
+    "provenance artifact schema",
+    "shared economics calculator",
+    "validated local state utilities"
   ],
   "simulated": [
     "catalog specimen",
-    "provenance digest"
+    "economics projections"
   ],
   "synthetic": [
     "identifiers",
@@ -28,8 +33,7 @@
     "uploads",
     "network services",
     "performer contracts",
-    "rights workflow",
-    "economics outputs"
+    "rights workflow"
   ],
   "constraints": {
     "serverRoutes": false,
@@ -55,17 +59,17 @@
     {
       "path": "/instruments/[id]/provenance",
       "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "detail": "M1 scaffold: M1 renders a computed synthetic provenance record preview; the deeper interactive experience is deferred."
     },
     {
       "path": "/verify",
       "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "detail": "M1 scaffold: M1 includes the browser SHA-256 verification helper; the interactive verifier experience is deferred."
     },
     {
       "path": "/lab/tuning",
       "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "detail": "M1 scaffold: M1 includes the deterministic PCM core; the interactive tuning lab is deferred."
     },
     {
       "path": "/submit",
@@ -80,12 +84,12 @@
     {
       "path": "/studio",
       "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "detail": "M1 scaffold: M1 renders a shared-calculator projection preview; the full local workspace is deferred."
     },
     {
       "path": "/model",
       "status": "scaffold",
-      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
+      "detail": "M1 scaffold: M1 renders the same shared-calculator projection preview; the full interactive model is deferred."
     },
     {
       "path": "/rights",
