@@ -34,7 +34,7 @@ export default function Home() {
               <div className="sheet-meta"><span>SPECIMEN / 001</span><span>44.1 KHZ</span></div>
               <div className="string-map" aria-hidden="true">{[28, 46, 61, 78, 91, 69, 52, 36].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div>
               <div><p className="sheet-label">Concept instrument</p><h2>Kra Chapei</h2><p>Four strings / native tuning map</p></div>
-              <div className="sheet-footer"><span>SYN-KRA-0001</span><span>PROVENANCE READY</span></div>
+              <div className="sheet-footer"><span>SYN-KRA-0001</span><span>SYNTHETIC CONCEPT</span></div>
             </div>
           </div>
         </Container>
@@ -44,8 +44,7 @@ export default function Home() {
 
       <section className="section section--paper" aria-labelledby="catalog-heading">
         <Container>
-          <SectionHeader eyebrow="Concept catalog / 01" title="Sounds with a point of view." description="A sparse preview of how distinctive instruments could be documented, explored, and made deeply playable." />
-          <h2 className="sr-only" id="catalog-heading">Concept instrument catalog</h2>
+          <SectionHeader id="catalog-heading" eyebrow="Concept catalog / 01" title="Sounds with a point of view." description="A sparse preview of how distinctive instruments could be documented, explored, and made deeply playable." />
           <div className="catalog-grid">
             {conceptInstruments.map((instrument, index) => (
               <Card key={instrument.id} className="instrument-card">
@@ -66,10 +65,10 @@ export default function Home() {
       <section className="section section--studio" aria-labelledby="method-heading">
         <Container className="method-grid">
           <div>
-            <SectionHeader inverse eyebrow="Method / 02" title="The recording is only half the instrument." description="The other half is a transparent chain of consent, context, craft, and verification." />
+            <SectionHeader id="method-heading" inverse eyebrow="Method / 02" title="The recording is only half the instrument." description="The other half is a transparent chain of consent, context, craft, and verification." />
             <PrototypeDisclosure inverse>The prototype demonstrates a future operating model. It does not represent completed sessions, signed rights, or released products.</PrototypeDisclosure>
           </div>
-          <ol className="steps" id="method-heading">
+          <ol className="steps">
             {captureSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
           </ol>
         </Container>
