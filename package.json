@@ -16,7 +16,7 @@
     "test": "npm run test:unit",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
-    "test:e2e": "playwright test tests/e2e/routes.spec.ts",
+    "test:e2e": "playwright test tests/e2e/routes.spec.ts tests/e2e/audio.spec.ts",
     "guard": "node scripts/guards/check.mjs",
     "check": "npm run guard && npm run typecheck && npm run lint && npm run test:unit && npm run build",
     "test:axe": "playwright test tests/e2e/axe.spec.ts",

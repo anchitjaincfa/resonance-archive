@@ -1,10 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { goldenRecipes, recipeWithCentsOffset, startDualPcmTransport, waveformPeaks, type DualPcmTransport, type TuningVariant } from "@/audio";
+import { synthesizeInWorker } from "@/audio/client";
 
 export function TuningWorkbench() {
   const [cents, setCents] = useState(14);
+  const [variant, setVariant] = useState<TuningVariant>("native");
+  const [buffers, setBuffers] = useState<{ native: Uint8Array; equal: Uint8Array } | null>(null);
+  const [peaks, setPeaks] = useState<{ native: number[]; equal: number[] }>({ native: [], equal: [] });
+  const [status, setStatus] = useState("Rendering A/B synthetic buffers…");
+  const transport = useRef<DualPcmTransport | null>(null);
+  const renderTicket = useRef(0);
   const reference = 440;
   const shifted = reference * Math.pow(2, cents / 1200);
-  return <div className="tuning-workbench"><div className="tuning-control"><label htmlFor="cents">Comparison offset <output>{cents > 0 ? "+" : ""}{cents} cents</output></label><input id="cents" type="range" min="-50" max="50" value={cents} onChange={(event)=>setCents(Number(event.target.value))}/><div className="cent-ruler" aria-hidden="true">{[-50,-25,0,25,50].map((mark)=><span key={mark}>{mark}</span>)}</div><button className="button button--paper" type="button" disabled>Audio engine not connected</button><p className="microcopy">The control updates analysis only. It does not play or claim to render an instrument.</p></div><div className="tuning-readout" aria-live="polite"><p className="eyebrow">Analytical comparison</p><div><span>A / reference</span><strong>{reference.toFixed(2)} Hz</strong></div><div><span>B / shifted</span><strong>{shifted.toFixed(2)} Hz</strong></div><div><span>Ratio</span><strong>{(shifted/reference).toFixed(6)}</strong></div><div className="interval-line" aria-hidden="true"><i style={{width:`${Math.abs(cents)}%`,marginLeft:cents < 0 ? `${50-Math.abs(cents)}%` : "50%"}} /></div></div></div>;
+
+  useEffect(() => { const ticket = ++renderTicket.current; setStatus("Rendering A/B synthetic buffers…"); const stopActive = transport.current; transport.current = null; if (stopActive) void stopActive.stop(); const nativeRecipe = recipeWithCentsOffset(goldenRecipes.studyTone, cents); Promise.all([synthesizeInWorker(nativeRecipe), synthesizeInWorker(goldenRecipes.studyTone)]).then(([nativeResult,equalResult]) => { if (ticket !== renderTicket.current) return; const native = new Uint8Array(nativeResult.pcm); const equal = new Uint8Array(equalResult.pcm); setBuffers({native,equal}); setPeaks({native:waveformPeaks(native,48),equal:waveformPeaks(equal,48)}); setStatus("Ready — both buffers share one playhead when started"); }).catch(() => { if (ticket === renderTicket.current) setStatus("Synthetic A/B renderer unavailable"); }); return () => { renderTicket.current += 1; }; }, [cents]);
+  useEffect(() => () => { const active=transport.current; transport.current=null; if(active) void active.stop(); }, []);
+
+  const select = (next: TuningVariant) => { setVariant(next); transport.current?.select(next); setStatus(transport.current ? `Playing ${next === "native" ? "A / native-offset model" : "B / 12-TET"} — 35 ms crossfade` : "Ready — selection updated"); };
+  const play = async () => { if (!buffers) return; const old=transport.current; transport.current=null; if(old) await old.stop(); try { transport.current=await startDualPcmTransport(buffers.native,buffers.equal,variant); setStatus(`Playing ${variant === "native" ? "A / native-offset model" : "B / 12-TET"} — shared playhead`); } catch { setStatus("Web Audio could not start in this browser"); } };
+  const stop = async () => { const active=transport.current; transport.current=null; if(active) await active.stop(); setStatus("Stopped — A/B buffers remain ready"); };
+
+  const shownPeaks=variant === "native" ? peaks.native : peaks.equal;
+  return <div className="tuning-workbench"><div className="tuning-control"><label htmlFor="cents">Synthetic native offset <output>{cents > 0 ? "+" : ""}{cents} cents</output></label><input id="cents" type="range" min="-50" max="50" value={cents} onChange={(event)=>setCents(Number(event.target.value))}/><div className="cent-ruler" aria-hidden="true">{[-50,-25,0,25,50].map((mark)=><span key={mark}>{mark}</span>)}</div><fieldset className="ab-switch"><legend>Audition buffer</legend><button type="button" aria-pressed={variant==="native"} onClick={()=>select("native")}>A · native offset</button><button type="button" aria-pressed={variant==="12tet"} onClick={()=>select("12tet")}>B · 12-TET</button></fieldset><div className="audio-actions"><button className="button button--paper" type="button" disabled={!buffers} onClick={play}>Play A/B</button><button className="button button--quiet" type="button" onClick={()=>void stop()}>Stop</button></div><p className="audio-label">Synthetic PCM · not a recording · no external request</p><p className="transport-status" aria-live="polite">{status}</p></div><div className="tuning-readout"><p className="eyebrow">A/B comparison</p><div><span>A / offset model</span><strong>{shifted.toFixed(2)} Hz</strong></div><div><span>B / 12-TET reference</span><strong>{reference.toFixed(2)} Hz</strong></div><div><span>Difference</span><strong>{cents > 0 ? "+" : ""}{cents} cents</strong></div><div className="generated-wave generated-wave--compact" aria-label={`Waveform for ${variant === "native" ? "synthetic native-offset model" : "synthetic 12-TET reference"}`}>{shownPeaks.map((peak,index)=><i key={index} style={{height:`${Math.max(3,peak*100)}%`}} />)}</div></div></div>;
 }
