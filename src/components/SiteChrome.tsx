@@ -10,12 +10,11 @@ const primaryLinks = [
 
 export function SiteHeader() {
   return (
-    <>
+    <header className="site-header">
       <div className="prototype-banner">
         Vision prototype — no real recordings, partnerships, sales, or downloads
       </div>
-      <header className="site-header">
-        <Container className="nav">
+      <Container className="nav">
           <Link className="wordmark" href="/" aria-label="Resonance Archive home">
             <span className="wordmark__signal" aria-hidden="true"><i /><i /><i /></span>
             <span>Resonance<br />Archive</span>
@@ -24,9 +23,8 @@ export function SiteHeader() {
             {primaryLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <Link className="nav-cta" href="/submit">Propose an instrument <span aria-hidden="true">↗</span></Link>
-        </Container>
-      </header>
-    </>
+      </Container>
+    </header>
   );
 }
 
