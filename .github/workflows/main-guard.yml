@@ -1,0 +1,18 @@
+name: Main guard
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  main-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Verify private PR invariants
+        env: { EXPECTED_VISIBILITY: private }
+        run: node scripts/guards/main-guard.mjs
+      - run: node scripts/guards/check.mjs --self-test
