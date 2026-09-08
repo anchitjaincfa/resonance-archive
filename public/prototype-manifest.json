@@ -12,7 +12,11 @@
     "deterministic synthetic PCM core and browser worker client",
     "browser SHA-256 verification helper and provenance artifact schema",
     "integer-cent economics calculator and validated local-state utility",
-    "domain validation, static export, security policy, and automated tests"
+    "domain validation, static export, security policy, and automated tests",
+    "interactive discovery search and filters",
+    "rights-checklist JSON export and session-recipe JSON portability",
+    "shared persisted economics scenario with query permalinks",
+    "projected performer statement with dedicated print layout"
   ],
   "simulated": [
     "synthetic catalog specimen and generated PCM",
@@ -32,24 +36,96 @@
     "commerce, accounts, uploads, and network services",
     "performer contracts and real-world rights clearance"
   ],
-  "constraints": { "serverRoutes": false, "externalRuntimeRequests": false, "realPeopleOrPartners": false },
+  "constraints": {
+    "serverRoutes": false,
+    "externalRuntimeRequests": false,
+    "realPeopleOrPartners": false
+  },
   "routes": [
-    { "path": "/", "status": "built", "detail": "Editorial product home implemented with synthetic disclosures." },
-    { "path": "/discover", "status": "built", "detail": "Sparse synthetic catalog implemented; only the flagship has a detail route." },
-    { "path": "/instruments/[id]", "status": "built", "detail": "Flagship fixture and sample map implemented; the visible audio transport remains disabled." },
-    { "path": "/instruments/[id]/provenance", "status": "built", "detail": "Computed synthetic fixture record presented with narrow claim scope." },
-    { "path": "/verify", "status": "built", "detail": "Local JSON schema inspection implemented; the M1 SHA-256 helper is not yet wired into this UI." },
-    { "path": "/lab/tuning", "status": "built", "detail": "Interactive analytical cents comparison implemented; PCM playback is not connected." },
-    { "path": "/submit", "status": "built", "detail": "Four-step in-memory rights-gate rehearsal implemented; nothing is transmitted or saved." },
-    { "path": "/library", "status": "built", "detail": "Versioned, size-capped, resettable device-only concept library implemented with the shared M1 state utility." },
-    { "path": "/studio", "status": "built", "detail": "Visible reference assumptions and projections use the shared M1 integer-cent calculator." },
-    { "path": "/model", "status": "built", "detail": "Projection presentation uses the same shared M1 integer-cent calculator as Studio." },
-    { "path": "/rights", "status": "built", "detail": "Rights and commercial-principles methodology content implemented." },
-    { "path": "/pricing", "status": "built", "detail": "Indicative license comparison and local choice implemented; commerce is absent." },
-    { "path": "/roadmap", "status": "built", "detail": "Milestone and real-world gate presentation implemented." },
-    { "path": "/about", "status": "built", "detail": "Project thesis and prototype boundaries implemented." },
-    { "path": "/collaborators", "status": "built", "detail": "Future role model implemented without claiming real collaborators." },
-    { "path": "/manifest", "status": "built", "detail": "Human-readable honesty manifest view implemented." },
-    { "path": "/prototype-manifest.json", "status": "built", "detail": "Canonical machine-readable honesty manifest implemented." }
+    {
+      "path": "/",
+      "status": "built",
+      "detail": "Editorial product home implemented with synthetic disclosures."
+    },
+    {
+      "path": "/discover",
+      "status": "built",
+      "detail": "Interactive search, family, and detail-availability filters over the synthetic catalog."
+    },
+    {
+      "path": "/instruments/[id]",
+      "status": "built",
+      "detail": "Flagship fixture and sample map implemented; the visible audio transport remains disabled."
+    },
+    {
+      "path": "/instruments/[id]/provenance",
+      "status": "built",
+      "detail": "Computed synthetic fixture record presented with narrow claim scope."
+    },
+    {
+      "path": "/verify",
+      "status": "built",
+      "detail": "Local JSON schema inspection implemented; the M1 SHA-256 helper is not yet wired into this UI."
+    },
+    {
+      "path": "/lab/tuning",
+      "status": "built",
+      "detail": "Interactive analytical cents comparison implemented; PCM playback is not connected."
+    },
+    {
+      "path": "/submit",
+      "status": "built",
+      "detail": "Four-step in-memory rights gate with validated checklist JSON export; nothing is transmitted."
+    },
+    {
+      "path": "/library",
+      "status": "built",
+      "detail": "Versioned, size-capped, resettable device-only concept library implemented with the shared M1 state utility."
+    },
+    {
+      "path": "/studio",
+      "status": "built",
+      "detail": "Shared persisted/query-addressable economics scenario plus validated M1 recipe import and JSON export."
+    },
+    {
+      "path": "/model",
+      "status": "built",
+      "detail": "Canonical interactive scenario, permalink, projected performer statement, and print layout."
+    },
+    {
+      "path": "/rights",
+      "status": "built",
+      "detail": "Rights and commercial-principles methodology content implemented."
+    },
+    {
+      "path": "/pricing",
+      "status": "built",
+      "detail": "Indicative license comparison and local choice implemented; commerce is absent."
+    },
+    {
+      "path": "/roadmap",
+      "status": "built",
+      "detail": "Milestone and real-world gate presentation implemented."
+    },
+    {
+      "path": "/about",
+      "status": "built",
+      "detail": "Project thesis and prototype boundaries implemented."
+    },
+    {
+      "path": "/collaborators",
+      "status": "built",
+      "detail": "Future role model implemented without claiming real collaborators."
+    },
+    {
+      "path": "/manifest",
+      "status": "built",
+      "detail": "Human-readable honesty manifest view implemented."
+    },
+    {
+      "path": "/prototype-manifest.json",
+      "status": "built",
+      "detail": "Canonical machine-readable honesty manifest implemented."
+    }
   ]
 }
