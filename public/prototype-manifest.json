@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "vision-prototype",
+  "built": ["route scaffold", "domain validation", "security headers", "automated test foundation"],
+  "simulated": ["catalog specimen", "provenance digest", "rights workflow", "economics outputs"],
+  "synthetic": ["identifiers", "entities", "instrument metadata", "metrics", "audio claims"],
+  "deferred": ["recorded audio", "commerce", "accounts", "uploads", "network services", "performer contracts"],
+  "constraints": { "serverRoutes": false, "externalRuntimeRequests": false, "realPeopleOrPartners": false }
+}
