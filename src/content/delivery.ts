@@ -1,4 +1,4 @@
-import { prototypeManifest, type PrototypeManifest } from "@/domain";
+import { prototypeManifest, type PrototypeManifest } from "../domain";
 
 export type DeliveryStatus = "Built" | "In progress" | "Deferred";
 export type DeliveryMilestone = {
