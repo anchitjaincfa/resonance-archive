@@ -1,8 +1,48 @@
-import type {ButtonHTMLAttributes,ReactNode} from "react";
-export const Container=({children,className=""}:{children:ReactNode;className?:string})=><div className={`container ${className}`}>{children}</div>;
-export const Badge=({children,tone="neutral"}:{children:ReactNode;tone?:"neutral"|"accent"})=><span className={`badge badge--${tone}`}>{children}</span>;
-export const Card=({children}:{children:ReactNode})=><article className="card">{children}</article>;
-export function Button({children,tone="ink",...props}:ButtonHTMLAttributes<HTMLButtonElement>&{children:ReactNode;tone?:"ink"|"paper"|"quiet"}){return <button className={`button button--${tone}`} {...props}>{children}</button>}
-export const LinkButton=({children,href,tone="ink"}:{children:ReactNode;href:string;tone?:"ink"|"paper"|"quiet"})=><a className={`button button--${tone}`} href={href}>{children}</a>;
-export const SectionHeader=({eyebrow,title,description}:{eyebrow:string;title:string;description?:string})=><header className="section-header"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description&&<p>{description}</p>}</header>;
-export const SyntheticDisclosure=({children="This experience uses clearly labeled synthetic media.",compact=false}:{children?:ReactNode;compact?:boolean})=><aside className={`disclosure ${compact?"compact":""}`} aria-label="Synthetic media disclosure"><b aria-hidden="true">AI</b><span>{children}</span></aside>;
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+
+export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`container ${className}`.trim()}>{children}</div>;
+}
+
+export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "accent" | "verified" }) {
+  return <span className={`badge badge--${tone}`}>{children}</span>;
+}
+
+export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <article className={`card ${className}`.trim()}>{children}</article>;
+}
+
+export function Button({ children, className = "", tone = "ink", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode; tone?: "ink" | "paper" | "quiet" }) {
+  return (
+    <button className={`button button--${tone} ${className}`.trim()} {...props}>
+      {children}
+    </button>
+  );
+}
+
+export function LinkButton({ children, href, tone = "ink" }: { children: ReactNode; href: string; tone?: "ink" | "paper" | "quiet" }) {
+  return (
+    <a className={`button button--${tone}`} href={href}>
+      {children}
+    </a>
+  );
+}
+
+export function SectionHeader({ eyebrow, title, description, inverse = false }: { eyebrow: string; title: string; description?: string; inverse?: boolean }) {
+  return (
+    <header className={`section-header ${inverse ? "section-header--inverse" : ""}`.trim()}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {description ? <p className="section-description">{description}</p> : null}
+    </header>
+  );
+}
+
+export function PrototypeDisclosure({ children, compact = false, inverse = false }: { children: ReactNode; compact?: boolean; inverse?: boolean }) {
+  return (
+    <aside className={`disclosure ${compact ? "disclosure--compact" : ""} ${inverse ? "disclosure--inverse" : ""}`.trim()} aria-label="Prototype disclosure">
+      <span className="disclosure__mark" aria-hidden="true">i</span>
+      <span>{children}</span>
+    </aside>
+  );
+}
