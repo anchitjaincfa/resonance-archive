@@ -40,9 +40,9 @@ export function SectionHeader({ eyebrow, title, description, inverse = false, id
 
 export function PrototypeDisclosure({ children, compact = false, inverse = false }: { children: ReactNode; compact?: boolean; inverse?: boolean }) {
   return (
-    <aside className={`disclosure ${compact ? "disclosure--compact" : ""} ${inverse ? "disclosure--inverse" : ""}`.trim()} aria-label="Prototype disclosure">
+    <div className={`disclosure ${compact ? "disclosure--compact" : ""} ${inverse ? "disclosure--inverse" : ""}`.trim()} role="note" aria-label="Prototype disclosure">
       <span className="disclosure__mark" aria-hidden="true">i</span>
       <span>{children}</span>
-    </aside>
+    </div>
   );
 }
