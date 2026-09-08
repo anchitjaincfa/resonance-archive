@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       BUILD_YEAR: "2026"
     steps:
@@ -50,12 +50,15 @@ jobs:
       - name: Verify exported artifact
         if: steps.scaffold.outputs.application == 'true'
         run: test -f out/index.html && test -f out/prototype-manifest.json
-      - name: Install Chromium
+      - name: Install Playwright browsers
         if: steps.scaffold.outputs.application == 'true'
-        run: npm exec playwright install --with-deps chromium
+        run: npm exec playwright install --with-deps chromium firefox webkit
       - name: Chromium end-to-end tests
         if: steps.scaffold.outputs.application == 'true'
         run: npm run test:e2e
       - name: Route-wide axe tests
         if: steps.scaffold.outputs.application == 'true'
         run: npm run test:axe
+      - name: Cross-browser worker golden verification
+        if: steps.scaffold.outputs.application == 'true'
+        run: npm run test:browser-goldens

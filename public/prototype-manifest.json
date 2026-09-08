@@ -9,7 +9,7 @@
     "security headers",
     "automated test foundation",
     "deterministic synthetic PCM core",
-    "browser SHA-256 verification helper",
+    "cross-browser deterministic PCM QA harness (Chromium, Firefox, and WebKit)",
     "provenance artifact schema",
     "shared economics calculator",
     "validated local state utilities"
@@ -64,7 +64,7 @@
     {
       "path": "/verify",
       "status": "scaffold",
-      "detail": "M1 scaffold: M1 includes the browser SHA-256 verification helper; the interactive verifier experience is deferred."
+      "detail": "M5 scaffold: the full artifact verifier is deferred; a real local-only browser/worker determinism probe is covered in Chromium, Firefox, and WebKit."
     },
     {
       "path": "/lab/tuning",

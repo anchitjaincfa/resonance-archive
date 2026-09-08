@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const REQUIRED_SCRIPTS=["typecheck","lint","test:unit","build","test:e2e","test:axe"];
+const REQUIRED_SCRIPTS=["typecheck","lint","test:unit","build","test:e2e","test:axe","test:browser-goldens"];
 const PLANNED_ROUTES=["/","/discover","/instruments/[id]","/instruments/[id]/provenance","/verify","/lab/tuning","/submit","/library","/studio","/model","/rights","/pricing","/roadmap","/about","/collaborators","/manifest","/prototype-manifest.json"];
 const BINARY=new Set([".7z",".aac",".aif",".aiff",".avi",".bin",".bmp",".bz2",".class",".dmg",".doc",".docx",".eot",".exe",".flac",".gif",".gz",".ico",".jar",".jpeg",".jpg",".m4a",".mov",".mp3",".mp4",".ogg",".otf",".pdf",".png",".psd",".rar",".so",".tar",".tif",".tiff",".ttf",".wav",".webm",".webp",".woff",".woff2",".xls",".xlsx",".zip"]);
 const CODE=/\.[cm]?[jt]sx?$/,RUNTIME=/^(?:app|src|components|lib|workers)\//,TEST=/(?:^|\/)(?:__tests__|tests?|e2e)\/|\.(?:spec|test)\.[cm]?[jt]sx?$/,SERVER=/(?:^|\/)(?:middleware|route)\.[cm]?[jt]sx?$/;
