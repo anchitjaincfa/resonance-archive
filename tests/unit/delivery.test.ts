@@ -7,6 +7,8 @@ describe("delivery roadmap manifest parity", () => {
     const milestones = createDeliveryMilestones(prototypeManifest);
     expect(milestones.find(({ id }) => id === "M2")?.status).toBe("Built");
     expect(milestones.find(({ id }) => id === "M3")?.status).toBe("Built");
+    expect(milestones.find(({ id }) => id === "M5")?.status).toBe("Built");
+    expect(milestones.find(({ id }) => id === "M6")?.status).toBe("Deferred");
   });
 
   it("cannot keep a built claim when a required manifest route regresses", () => {

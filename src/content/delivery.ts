@@ -65,8 +65,8 @@ export function createDeliveryMilestones(manifest: PrototypeManifest): readonly 
     {
       id: "M5",
       title: "Integration audit",
-      status: "In progress",
-      detail: "Workflow portability, print, accessibility, output-identity, and cross-browser golden checks are built; final review remains in progress.",
+      status: "Built",
+      detail: "Workflow portability, print, accessibility, output-identity, cross-browser golden checks, and final integration review are built.",
     },
     {
       id: "M6",
