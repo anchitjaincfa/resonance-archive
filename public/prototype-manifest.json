@@ -2,7 +2,8 @@
   "version": 1,
   "status": "vision-prototype",
   "built": [
-    "route scaffold",
+    "editorial home shell",
+    "canonical manifest",
     "domain validation",
     "static export configuration",
     "security headers",
@@ -43,83 +44,83 @@
     },
     {
       "path": "/discover",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/instruments/[id]",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/instruments/[id]/provenance",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/verify",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/lab/tuning",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/submit",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/library",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/studio",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/model",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/rights",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/pricing",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/roadmap",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/about",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/collaborators",
-      "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "status": "scaffold",
+      "detail": "M0 route scaffold is present; the deeper product experience is deferred."
     },
     {
       "path": "/manifest",
       "status": "built",
-      "detail": "M0 route scaffold only; deeper feature work is deferred."
+      "detail": "Human-readable view of the canonical honesty manifest implemented."
     },
     {
       "path": "/prototype-manifest.json",
       "status": "built",
-      "detail": "Static honesty manifest implemented."
+      "detail": "Canonical machine-readable honesty manifest implemented."
     }
   ]
 }

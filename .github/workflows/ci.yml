@@ -12,6 +12,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      BUILD_YEAR: "2026"
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -45,6 +47,9 @@ jobs:
       - name: Production build
         if: steps.scaffold.outputs.application == 'true'
         run: npm run build
+      - name: Verify exported artifact
+        if: steps.scaffold.outputs.application == 'true'
+        run: test -f out/index.html && test -f out/prototype-manifest.json
       - name: Install Chromium
         if: steps.scaffold.outputs.application == 'true'
         run: npm exec playwright install --with-deps chromium

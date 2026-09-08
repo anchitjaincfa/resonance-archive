@@ -14,7 +14,7 @@ Resonance Archive is an early-stage, local-first prototype. Do not describe it a
 
 ## Branch and release controls
 
-The Main guard validates PRs targeting `main`, repository privacy, repository policy, and tripwires. A GitHub ruleset must still require checks and block direct pushes; workflows cannot enforce settings by themselves.
+The Main guard validates PRs targeting `main`, repository privacy, repository policy, and tripwires. Before M0 merges, a repository administrator must configure a ruleset that requires the CI and Main guard checks and blocks direct pushes. Workflows cannot enforce those repository settings.
 
 ## Remote-only workflow
 

@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --paper: #f0ece1;
   --paper-bright: #faf7ef;

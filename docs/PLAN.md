@@ -37,7 +37,7 @@ The customer wedge is exclusive, deeply playable sound in native tunings with ve
 
 ## Architecture
 - One Next.js App Router application, TypeScript, Tailwind CSS v4, Zod, Vitest, Playwright, axe, npm.
-- Default Vercel output; every product route prerendered and no server route, middleware, or server action.
+- Explicit Next.js static export (`output: "export"`); every product route prerendered and no server route, middleware, or server action.
 - Runtime deterministic mono 44.1-kHz 16-bit PCM engine in a Web Worker. Hashed path excludes random time, Web Audio rendering, and transcendentals; literal coefficients, exact integer PRNG, fixed rounding, cross-browser golden hashes.
 - Playback uses Web Audio only after a user gesture. A/B buffers share a playhead with a short crossfade.
 - Browser state is namespaced, size-capped, Zod-validated, versioned, and resettable. Scenario permalinks use query parameters.
@@ -58,7 +58,7 @@ Editorial paper surfaces use warm off-white, near-black ink, asymmetric grids, g
 Pay a guaranteed market-rate session fee plus a defined percentage of Net Receipts. Define deductions narrowly; use a payout accrual floor, statement cadence, sunset or buyout mechanism, assignment terms, tax/FX rails, and auditability. Preserve an append-only royalty ledger in production.
 
 ## Milestones
-- M0 contracts, scaffold, design system, guards, CI.
+- M0 contracts, scaffold, design system, guards, CI, and a required-check branch-protection ruleset before merge.
 - M1 deterministic engine, goldens, provenance schema and economics calculator.
 - M2 Tier-A experiences.
 - M3 Tier-B catalog/library/studio/model.

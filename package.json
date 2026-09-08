@@ -16,10 +16,11 @@
     "test": "npm run test:unit",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
-    "test:e2e": "playwright test",
-    "guard": "node scripts/guards/architecture.mjs",
+    "test:e2e": "playwright test tests/e2e/routes.spec.ts",
+    "guard": "node scripts/guards/check.mjs",
     "check": "npm run guard && npm run typecheck && npm run lint && npm run test:unit && npm run build",
-    "test:axe": "playwright test --grep \"accessibility violations\""
+    "test:axe": "playwright test tests/e2e/axe.spec.ts",
+    "serve:export": "node scripts/serve-static.mjs out 3000"
   },
   "dependencies": {
     "next": "16.3.4",
